@@ -3,69 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VNE Store | IT, Networking & Security Solutions</title>
+  <title>VNE Store | Hardware, Networking & POS</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <!-- Header -->
-  <header class="header">
-    <div class="container nav-wrap">
-      <a href="#" class="logo">VNE<span>.Store</span></a>
-      <input type="text" id="searchInput" class="search-box" placeholder="Search products (e.g. CCTV, Router, POS)..." />
-      <button id="cartBtn" class="cart-btn">
-        🛒 Cart (<span id="cartCount">0</span>)
-      </button>
+<body class="msi-theme">
+  <div class="promo-bar">Karachi & Pakistan Delivery • Live Server + WhatsApp Orders (PKR)</div>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#">VNE<span>STORE</span></a>
+      <nav class="links">
+        <a href="#explore">Categories</a>
+        <a href="#products">Products</a>
+      </nav>
+      <input id="searchInput" class="search" type="search" placeholder="Search GPUs, CCTV, POS..." />
+      <button id="cartBtn" class="cart">Cart (<span id="cartCount">0</span>)</button>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container">
-      <h1>Smart IT, CCTV & POS Solutions</h1>
-      <p>Direct delivery across Karachi & Pakistan. Order easily via WhatsApp.</p>
-      <div class="categories" id="categoryButtons">
-        <button class="cat-btn active" data-cat="All">All</button>
-        <button class="cat-btn" data-cat="Networking">Networking</button>
-        <button class="cat-btn" data-cat="CCTV">CCTV</button>
-        <button class="cat-btn" data-cat="POS & Software">POS & Software</button>
-        <button class="cat-btn" data-cat="Accessories">Accessories</button>
-      </div>
+  <section class="hero-banner">
+    <div class="wrap hero-inner">
+      <span class="tag">FLAGSHIP HARDWARE & IT</span>
+      <h1>Build Faster. Secure Smarter.</h1>
+      <p>Gaming GPUs, office networks, IP CCTV, and POS systems — direct from VNE.</p>
+      <a href="#products" class="cta">Shop Now</a>
     </div>
   </section>
 
-  <!-- Products Grid -->
-  <main class="container">
-    <div id="productGrid" class="product-grid"></div>
+  <section id="explore" class="wrap section">
+    <h2 class="sec-title">Explore Products</h2>
+    <div id="categoryButtons" class="strip">
+      <button class="pill active" data-cat="All">All</button>
+      <button class="pill" data-cat="GPUs & PCs">GPUs & PCs</button>
+      <button class="pill" data-cat="CCTV">CCTV</button>
+      <button class="pill" data-cat="Networking">Networking</button>
+      <button class="pill" data-cat="POS & Software">POS & Software</button>
+    </div>
+  </section>
+
+  <main id="products" class="wrap section">
+    <div id="productGrid" class="grid"></div>
   </main>
 
-  <!-- Cart Drawer -->
-  <div id="cartDrawer" class="cart-drawer">
-    <div class="cart-header">
-      <h2>Your Cart</h2>
-      <button id="closeCart" class="close-btn">&times;</button>
+  <aside id="cartDrawer" class="drawer">
+    <div class="drawer-head">
+      <h3>Your Cart</h3>
+      <button id="closeCart">&times;</button>
     </div>
-    <div id="cartItems" class="cart-items"></div>
-    <div class="cart-footer">
-      <div class="cart-total">
-        <span>Total:</span>
-        <strong id="cartTotal">PKR 0</strong>
-      </div>
-      <input type="text" id="customerName" class="checkout-input" placeholder="Your Name" />
-      <input type="text" id="customerAddress" class="checkout-input" placeholder="Delivery Address / City" />
-      <button id="whatsappOrderBtn" class="whatsapp-btn">
-        Order on WhatsApp
-      </button>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="total-row"><span>Total</span><strong id="cartTotal">PKR 0</strong></div>
+      <input id="customerName" placeholder="Your Name" />
+      <input id="customerAddress" placeholder="Area / City (e.g. Nazimabad, Karachi)" />
+      <button id="whatsappOrderBtn" class="wa-btn">Order on WhatsApp</button>
     </div>
-  </div>
+  </aside>
   <div id="overlay" class="overlay"></div>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <p>© 2026 VNE Store (VNE Digital). Karachi, Pakistan.</p>
-    </div>
-  </footer>
-
   <script src="app.js"></script>
 </body>
 </html>
