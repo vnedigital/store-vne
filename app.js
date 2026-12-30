@@ -1,54 +1,50 @@
-// Apna WhatsApp number yahan dalein (92 ke saath, bina + ya spaces)
-const WHATSAPP_NUMBER = "923001234567";
+const WHATSAPP_NUMBER = "923001234567"; // Apna WhatsApp number yahan dalein
 
-// Yahan aap apne products add/edit kar sakte hain
 const products = [
-  {
-    id: 1,
-    name: "Tiandy 2MP IP CCTV Camera",
-    category: "CCTV",
-    price: 7500,
-    desc: "Night vision outdoor bullet camera with PoE support."
-  },
-  {
-    id: 2,
-    name: "8-Channel PoE NVR Kit",
-    category: "CCTV",
-    price: 22500,
-    desc: "Reliable NVR recorder for office and shop security."
-  },
-  {
-    id: 3,
-    name: "Gigabit 8-Port Network Switch",
-    category: "Networking",
-    price: 6800,
-    desc: "High-speed unmanaged LAN switch for office setups."
-  },
-  {
-    id: 4,
-    name: "Cat6 Pure Copper Cable (Roll)",
-    category: "Networking",
-    price: 18500,
-    desc: "305m structured cabling roll for stable networking."
-  },
-  {
-    id: 5,
-    name: "VNE Retail & POS Software",
-    category: "POS & Software",
-    price: 25000,
-    desc: "Desktop + Web billing, stock & invoice system."
-  },
-  {
-    id: 6,
-    name: "Thermal Receipt Printer 80mm",
-    category: "Accessories",
-    price: 14500,
-    desc: "Fast USB + LAN billing printer for POS counters."
-  }
+  { id: 1, name: "RTX Gaming Laptop 16\"", category: "Laptops & PCs", price: 385000, desc: "High-refresh panel, RGB keyboard, ready for gaming & dev." },
+  { id: 2, name: "RTX Graphics Card 12GB", category: "GPUs & PCs", price: 215000, desc: "Dual-fan OC edition for 1440p gaming and rendering." },
+  { id: 3, name: "Tiandy 2MP IP CCTV Camera", category: "CCTV", price: 7500, desc: "Night vision outdoor bullet camera with PoE support." },
+  { id: 4, name: "8-Channel PoE NVR Kit", category: "CCTV", price: 22500, desc: "Reliable NVR recorder for office and shop security." },
+  { id: 5, name: "Gigabit 8-Port Network Switch", category: "Networking", price: 6800, desc: "High-speed unmanaged LAN switch for office setups." },
+  { id: 6, name: "VNE Retail & POS Software", category: "POS & Software", price: 25000, desc: "Desktop + Web billing, stock & invoice system." },
+  { id: 7, name: "Thermal Receipt Printer 80mm", category: "Accessories", price: 14500, desc: "Fast USB + LAN billing printer for POS counters." }
 ];
 
 let cart = [];
 let activeCategory = "All";
+let currentSlide = 0;
+
+const slidesTrack = document.getElementById("slidesTrack");
+const slideCount = slidesTrack.children.length;
+const slideBars = document.getElementById("slideBars");
+const heroSlider = document.getElementById("heroSlider");
+
+function renderBars() {
+  slideBars.innerHTML = Array.from({ length: slideCount }, (_, i) =>
+    `<button class="slide-bar ${i === currentSlide ? "active" : ""}" aria-label="Go to slide ${i + 1}" onclick="goToSlide(${i})"></button>`
+  ).join("");
+}
+
+function goToSlide(index) {
+  currentSlide = (index + slideCount) % slideCount;
+  slidesTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+  renderBars();
+}
+
+document.getElementById("prevSlide").addEventListener("click", () => goToSlide(currentSlide - 1));
+document.getElementById("nextSlide").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+let autoSlide = setInterval(() => goToSlide(currentSlide + 1), 5000);
+heroSlider.addEventListener("mouseenter", () => clearInterval(autoSlide));
+heroSlider.addEventListener("mouseleave", () => {
+  clearInterval(autoSlide);
+  autoSlide = setInterval(() => goToSlide(currentSlide + 1), 5000);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") goToSlide(currentSlide - 1);
+  if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
+});
 
 const productGrid = document.getElementById("productGrid");
 const cartCount = document.getElementById("cartCount");
@@ -58,29 +54,26 @@ const cartDrawer = document.getElementById("cartDrawer");
 const overlay = document.getElementById("overlay");
 const searchInput = document.getElementById("searchInput");
 
-function formatPKR(amount) {
-  return "PKR " + amount.toLocaleString("en-PK");
+const formatPKR = (n) => "PKR " + n.toLocaleString("en-PK");
+
+function setCategory(cat) {
+  activeCategory = cat;
+  document.querySelectorAll(".exp-item").forEach((el) => {
+    el.classList.toggle("active", el.dataset.cat === cat);
+  });
+  renderProducts();
 }
 
 function renderProducts() {
-  const query = searchInput.value.toLowerCase().trim();
-  const filtered = products.filter((p) => {
-    const matchCat = activeCategory === "All" || p.category === activeCategory;
-    const matchSearch =
-      p.name.toLowerCase().includes(query) ||
-      p.desc.toLowerCase().includes(query) ||
-      p.category.toLowerCase().includes(query);
-    return matchCat && matchSearch;
+  const q = searchInput.value.toLowerCase().trim();
+  const list = products.filter((p) => {
+    const okCat = activeCategory === "All" || p.category === activeCategory;
+    const okQ = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+    return okCat && okQ;
   });
 
-  if (filtered.length === 0) {
-    productGrid.innerHTML = "<p>No products found.</p>";
-    return;
-  }
-
-  productGrid.innerHTML = filtered
-    .map(
-      (p) => `
+  productGrid.innerHTML = list.length
+    ? list.map((p) => `
       <div class="card">
         <div>
           <span class="card-badge">${p.category}</span>
@@ -88,65 +81,45 @@ function renderProducts() {
           <p>${p.desc}</p>
         </div>
         <div class="card-bottom">
-          <span class="price">${formatPKR(p.price)}</span>
+          <strong>${formatPKR(p.price)}</strong>
           <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
         </div>
-      </div>
-    `
-    )
-    .join("");
+      </div>`).join("")
+    : "<p>No matching products.</p>";
 }
 
 function addToCart(id) {
-  const existing = cart.find((item) => item.id === id);
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    const product = products.find((p) => p.id === id);
-    cart.push({ ...product, qty: 1 });
+  const item = cart.find((x) => x.id === id);
+  if (item) item.qty += 1;
+  else {
+    const p = products.find((x) => x.id === id);
+    cart.push({ ...p, qty: 1 });
   }
   updateCart();
 }
 
-function changeQty(id, delta) {
-  const item = cart.find((i) => i.id === id);
+function changeQty(id, d) {
+  const item = cart.find((x) => x.id === id);
   if (!item) return;
-  item.qty += delta;
-  if (item.qty <= 0) {
-    cart = cart.filter((i) => i.id !== id);
-  }
+  item.qty += d;
+  if (item.qty <= 0) cart = cart.filter((x) => x.id !== id);
   updateCart();
 }
 
 function updateCart() {
-  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-  const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-  cartCount.textContent = totalQty;
-  cartTotal.textContent = formatPKR(totalPrice);
-
-  if (cart.length === 0) {
-    cartItems.innerHTML = "<p>Your cart is empty.</p>";
-    return;
-  }
-
-  cartItems.innerHTML = cart
-    .map(
-      (item) => `
-      <div class="cart-item">
+  cartCount.textContent = cart.reduce((s, i) => s + i.qty, 0);
+  cartTotal.textContent = formatPKR(cart.reduce((s, i) => s + i.price * i.qty, 0));
+  cartItems.innerHTML = cart.length
+    ? cart.map((i) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div><strong>${i.name}</strong><br><small>${formatPKR(i.price)} x ${i.qty}</small></div>
         <div>
-          <strong>${item.name}</strong><br />
-          <small>${formatPKR(item.price)} x ${item.qty}</small>
+          <button onclick="changeQty(${i.id},-1)">-</button>
+          <span style="margin:0 6px;">${i.qty}</span>
+          <button onclick="changeQty(${i.id},1)">+</button>
         </div>
-        <div class="qty-controls">
-          <button onclick="changeQty(${item.id}, -1)">-</button>
-          <span>${item.qty}</span>
-          <button onclick="changeQty(${item.id}, 1)">+</button>
-        </div>
-      </div>
-    `
-    )
-    .join("");
+      </div>`).join("")
+    : "<p>Cart is empty.</p>";
 }
 
 function toggleCart(open) {
@@ -159,35 +132,27 @@ document.getElementById("closeCart").addEventListener("click", () => toggleCart(
 overlay.addEventListener("click", () => toggleCart(false));
 searchInput.addEventListener("input", renderProducts);
 
-document.querySelectorAll(".cat-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    activeCategory = btn.dataset.cat;
-    renderProducts();
-  });
+document.querySelectorAll(".exp-item").forEach((btn) => {
+  btn.addEventListener("click", () => setCategory(btn.dataset.cat));
+});
+
+document.querySelectorAll("[data-jump-cat]").forEach((link) => {
+  link.addEventListener("click", () => setCategory(link.dataset.jumpCat));
 });
 
 document.getElementById("whatsappOrderBtn").addEventListener("click", () => {
-  if (cart.length === 0) {
-    alert("Please add at least one item to your cart.");
-    return;
-  }
+  if (!cart.length) return alert("Cart mein koi item add karein.");
   const name = document.getElementById("customerName").value.trim() || "Customer";
-  const address = document.getElementById("customerAddress").value.trim() || "Not provided";
-  const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const addr = document.getElementById("customerAddress").value.trim() || "Not provided";
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
 
-  let message = `Salam VNE Store! Mujhe ye order place karna hai:\n\n`;
-  cart.forEach((item, idx) => {
-    message += `${idx + 1}. ${item.name} (x${item.qty}) - ${formatPKR(item.price * item.qty)}\n`;
-  });
-  message += `\n*Total: ${formatPKR(totalPrice)}*`;
-  message += `\n*Name:* ${name}`;
-  message += `\n*Address:* ${address}`;
+  let msg = "Salam VNE Store! Order details:\n\n";
+  cart.forEach((i, idx) => { msg += `${idx + 1}. ${i.name} (x${i.qty}) - ${formatPKR(i.price * i.qty)}\n`; });
+  msg += `\n*Total:* ${formatPKR(total)}\n*Name:* ${name}\n*Address:* ${addr}`;
 
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank");
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
 });
 
+renderBars();
 renderProducts();
 updateCart();
