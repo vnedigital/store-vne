@@ -7,7 +7,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="msi-theme">
-  <div class="promo-bar">Karachi & Pakistan Delivery • Live Server + WhatsApp Orders (PKR)</div>
+  <div class="promo-bar">Karachi & Pakistan Delivery • WhatsApp Orders in PKR</div>
+
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="#">VNE<span>STORE</span></a>
@@ -15,28 +16,61 @@
         <a href="#explore">Categories</a>
         <a href="#products">Products</a>
       </nav>
-      <input id="searchInput" class="search" type="search" placeholder="Search GPUs, CCTV, POS..." />
+      <input id="searchInput" class="search" type="search" placeholder="Search GPUs, Laptops, CCTV, POS..." />
       <button id="cartBtn" class="cart">Cart (<span id="cartCount">0</span>)</button>
     </div>
   </header>
 
-  <section class="hero-banner">
-    <div class="wrap hero-inner">
-      <span class="tag">FLAGSHIP HARDWARE & IT</span>
-      <h1>Build Faster. Secure Smarter.</h1>
-      <p>Gaming GPUs, office networks, IP CCTV, and POS systems — direct from VNE.</p>
-      <a href="#products" class="cta">Shop Now</a>
+  <!-- Hero Slider (MSI-style) -->
+  <section class="slider-wrap" id="heroSlider" aria-label="Featured Promotions">
+    <div class="slides" id="slidesTrack">
+      <article class="slide" style="--bg: radial-gradient(circle at 72% 45%, rgba(56,189,248,.28), transparent 52%), linear-gradient(95deg,#050814 48%,rgba(5,8,20,.6));">
+        <div class="wrap slide-inner">
+          <span class="tag">NEW ARRIVAL</span>
+          <h2>PLAY 2027 ON ULTRA.</h2>
+          <p>RTX gaming laptops, creator rigs, and high-refresh displays ready for dispatch.</p>
+          <a href="#products" class="cta" data-jump-cat="Laptops & PCs">Shop Laptops</a>
+        </div>
+      </article>
+
+      <article class="slide" style="--bg: radial-gradient(circle at 72% 45%, rgba(225,29,46,.35), transparent 52%), linear-gradient(95deg,#090b0e 48%,rgba(9,11,14,.65));">
+        <div class="wrap slide-inner">
+          <span class="tag">FLAGSHIP GPU</span>
+          <h2>NEXT-GEN GRAPHICS & BUILDS.</h2>
+          <p>Custom workstations, GPUs, motherboards, and power supplies priced in PKR.</p>
+          <a href="#products" class="cta" data-jump-cat="GPUs & PCs">Explore GPUs</a>
+        </div>
+      </article>
+
+      <article class="slide" style="--bg: radial-gradient(circle at 72% 45%, rgba(34,197,94,.24), transparent 52%), linear-gradient(95deg,#071117 48%,rgba(7,17,23,.68));">
+        <div class="wrap slide-inner">
+          <span class="tag">VNE ENTERPRISE</span>
+          <h2>CCTV, NETWORKING & POS KITS.</h2>
+          <p>Tiandy IP cameras, PoE NVRs, switches, and retail billing counters.</p>
+          <a href="#products" class="cta" data-jump-cat="CCTV">View Packages</a>
+        </div>
+      </article>
     </div>
+
+    <button class="slide-arrow prev" id="prevSlide" aria-label="Previous slide">&lsaquo;</button>
+    <button class="slide-arrow next" id="nextSlide" aria-label="Next slide">&rsaquo;</button>
+
+    <div class="slide-bars" id="slideBars" role="tablist" aria-label="Slide indicators"></div>
   </section>
 
-  <section id="explore" class="wrap section">
-    <h2 class="sec-title">Explore Products</h2>
-    <div id="categoryButtons" class="strip">
-      <button class="pill active" data-cat="All">All</button>
-      <button class="pill" data-cat="GPUs & PCs">GPUs & PCs</button>
-      <button class="pill" data-cat="CCTV">CCTV</button>
-      <button class="pill" data-cat="Networking">Networking</button>
-      <button class="pill" data-cat="POS & Software">POS & Software</button>
+  <!-- Explore Products Strip -->
+  <section id="explore" class="explore-strip">
+    <div class="wrap">
+      <h2 class="explore-title">EXPLORE PRODUCTS</h2>
+      <div class="explore-row" id="categoryButtons">
+        <button class="exp-item active" data-cat="All"><span class="exp-icon">ALL</span><span>All Items</span></button>
+        <button class="exp-item" data-cat="Laptops & PCs"><span class="exp-icon">PC</span><span>Laptops</span></button>
+        <button class="exp-item" data-cat="GPUs & PCs"><span class="exp-icon">GPU</span><span>Graphics Cards</span></button>
+        <button class="exp-item" data-cat="CCTV"><span class="exp-icon">CAM</span><span>CCTV & NVR</span></button>
+        <button class="exp-item" data-cat="Networking"><span class="exp-icon">LAN</span><span>Networking</span></button>
+        <button class="exp-item" data-cat="POS & Software"><span class="exp-icon">POS</span><span>POS Systems</span></button>
+        <button class="exp-item" data-cat="Accessories"><span class="exp-icon">PRT</span><span>Printers</span></button>
+      </div>
     </div>
   </section>
 
@@ -58,6 +92,7 @@
     </div>
   </aside>
   <div id="overlay" class="overlay"></div>
+
   <script src="app.js"></script>
 </body>
 </html>
