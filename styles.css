@@ -187,3 +187,52 @@ body.msi-theme { background: var(--bg); color: var(--txt); }
   cursor: pointer;
   overflow: hidden;
 }
+/* Keep perks + footer centered inside .wrap just like reference */
+.vne-perks {
+  background: #11151d;
+  border-top: 1px solid #262c36;
+  padding: 24px 0;
+}
+.vne-perks-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.vne-perk {
+  background: #14181f;
+  border: 1px solid #262c36;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.vne-perk strong { display: block; color: #fff; font-size: 13.5px; margin-bottom: 3px; }
+.vne-perk span { display: block; color: #9ca3af; font-size: 12px; }
+
+.vne-footer {
+  background: #080a0e;
+  border-top: 1px solid #1e2430;
+  color: #9ca3af;
+  padding: 32px 0 18px;
+}
+.vne-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 28px;
+}
+.vne-footer h4 { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
+.vne-footer a, .vne-footer span { display: block; color: #9ca3af; text-decoration: none; font-size: 13px; margin-bottom: 6px; }
+.vne-footer a:hover { color: #fff; }
+.vne-footer-bottom {
+  margin-top: 22px; padding-top: 14px; border-top: 1px solid #1e2430;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px;
+}
+
+/* Prevent Admin Modal from showing as full-width bar when closed */
+.admin-modal:not(.open) { display: none !important; }
+
+@media (max-width: 900px) {
+  .vne-perks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vne-footer-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .vne-perks-grid { grid-template-columns: 1fr; }
+}
