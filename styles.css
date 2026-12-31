@@ -580,3 +580,158 @@ body.msi-theme { background: var(--bg); color: var(--txt); }
   cursor: pointer;
   font-size: 12px;
 }
+
+/* ===== VNE Store — Pro MSI Dark PDP Override ===== */
+.pdp-crumb {
+  font-size: 12px;
+  color: #8b95a5;
+  margin-bottom: 14px;
+  letter-spacing: 0.3px;
+}
+
+.pdp-grid {
+  gap: 28px;
+  background: linear-gradient(180deg, #131720 0%, #0e1118 100%);
+  border: 1px solid #232a36;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.pdp-gallery {
+  grid-template-columns: 74px 1fr;
+  gap: 12px;
+}
+
+.pdp-thumbs { gap: 8px; }
+.pdp-thumb {
+  width: 74px;
+  height: 74px;
+  padding: 5px;
+  border-radius: 8px;
+  border: 1px solid #252d3b;
+  background: #0b0e14;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.pdp-thumb.active,
+.pdp-thumb:hover {
+  border-color: var(--red);
+  transform: translateY(-1px);
+}
+
+.pdp-thumb img { border-radius: 5px; }
+
+.pdp-stage {
+  border: 1px solid #232a36;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(225, 29, 46, 0.14), transparent 58%),
+    linear-gradient(180deg, #161b26 0%, #0b0e14 100%);
+}
+
+.pdp-stage img {
+  max-height: 330px;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.65));
+}
+
+.pdp-badge {
+  background: var(--red);
+  border: 0;
+  border-radius: 4px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.pdp-info h1 {
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #f9fafb;
+  margin-bottom: 8px;
+}
+
+.pdp-short {
+  color: #a5b0c0;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #212835;
+}
+
+.pdp-price {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.pdp-actions { margin: 18px 0 20px; }
+.pdp-actions .wa-btn {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+.pdp-actions .wa-btn:hover { background: #15803d; }
+
+.pdp-trust { border-top: 1px solid #212835; }
+.pdp-badges span {
+  background: #10151f;
+  border: 1px solid #263042;
+  color: #cbd5e1;
+  border-radius: 4px;
+}
+
+.pdp-specs,
+.pdp-extra,
+.pdp-related {
+  margin-top: 18px;
+  background: #11151d;
+  border: 1px solid #212835;
+  padding: 20px 22px;
+}
+
+.pdp-specs h3,
+.pdp-extra h3,
+.pdp-related h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #e5e7eb;
+  margin-bottom: 12px;
+}
+
+.pdp-info-row {
+  background: #0c0f15;
+  border: 1px solid #1e2532;
+}
+
+.pdp-perks {
+  margin-top: 18px;
+  background: #0e131c;
+  border: 1px solid #212835;
+  padding: 18px 20px;
+  gap: 12px;
+}
+
+.pdp-perks .perk {
+  background: #131822;
+  border: 1px solid #232b3a;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.site-footer {
+  margin-top: 32px;
+  background: #080a0e;
+  border-top: 1px solid #1d232e;
+  padding: 32px 0 24px;
+}
+
+@media (max-width: 900px) {
+  .pdp-grid {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+}
