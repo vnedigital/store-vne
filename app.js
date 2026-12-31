@@ -1,5 +1,5 @@
 const ADMIN_PASS = "vneadmin2027";
-const WHATSAPP_NUMBER = "923000000000"; // Apna WhatsApp number daalein
+const WHATSAPP_NUMBER = "923121428970"; // VNE Store WhatsApp number
 const PRODUCT_PAGE_URL = "product.html";
 
 const defaultCats = ["Networking", "Laptops & PCs", "GPUs & PCs", "CCTV", "POS & Software", "Accessories"];
@@ -399,7 +399,7 @@ if (waBtn) {
   };
 }
 
-// 5. Hero Slider
+// 5. Hero Slider + Category Jump + Auto-Slide
 let slideIdx = 0;
 const track = document.getElementById("slidesTrack");
 const bars = document.getElementById("slideBars");
@@ -423,7 +423,25 @@ if (track && bars) {
   if (prev) prev.onclick = () => goSlide(slideIdx - 1);
   if (next) next.onclick = () => goSlide(slideIdx + 1);
   goSlide(0);
+
+  const sliderEl = document.getElementById("heroSlider");
+  let autoTimer = setInterval(() => goSlide(slideIdx + 1), 5500);
+  sliderEl?.addEventListener("mouseenter", () => clearInterval(autoTimer));
+  sliderEl?.addEventListener("mouseleave", () => {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => goSlide(slideIdx + 1), 5500);
+  });
 }
+
+document.querySelectorAll("[data-jump-cat]").forEach(link => {
+  link.addEventListener("click", () => {
+    const targetCat = link.dataset.jumpCat;
+    if (!targetCat) return;
+    currentCat = targetCat;
+    renderCategoryButtons();
+    renderProducts();
+  });
+});
 
 // 6. Sync & Init
 function applyUrlParams() {
