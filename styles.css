@@ -27,6 +27,15 @@ body.msi-theme { background: var(--bg); color: var(--txt); }
   border-radius: 6px;
   border: 1px solid #d1d5db;
 }
+.brand-fallback {
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 1px;
+  font-size: 1.15rem;
+}
+.brand-fallback span {
+  color: var(--red);
+}
 .links { display: flex; gap: 14px; }
 .links a { color: var(--muted); text-decoration: none; font-size: 14px; }
 .search { flex: 1; min-width: 180px; background: var(--panel); border: 1px solid var(--line); color: #fff; padding: 8px 12px; border-radius: 4px; }
@@ -660,6 +669,8 @@ body.msi-theme { background: var(--bg); color: var(--txt); }
   .vne-footer-meta { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
+  .brand-logo { height: 34px; max-width: 145px; padding: 3px 8px; }
+  .brand-fallback { font-size: 1rem; }
   .pdp-gallery { grid-template-columns: 1fr; }
   .pdp-thumbs { flex-direction: row; order: 2; }
   .pdp-thumb { width: 62px; height: 62px; }
