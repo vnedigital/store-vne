@@ -24,7 +24,6 @@
   <!-- Hero Slider (MSI-style) -->
   <section class="slider-wrap" id="heroSlider" aria-label="Featured Promotions">
     <div class="slides" id="slidesTrack">
-      <!-- Slide 1: Updated with Background Image & Dark Gradient Overlay -->
       <article class="slide" style="background: linear-gradient(95deg, #050814 38%, rgba(5,8,20,0.45) 70%, rgba(5,8,20,0.2) 100%), url('hero-bg.jpg') right center / cover no-repeat;">
         <div class="wrap slide-inner">
           <span class="tag">NEW ARRIVAL</span>
@@ -34,7 +33,7 @@
         </div>
       </article>
 
-      <article class="slide" style="--bg: radial-gradient(circle at 72% 45%, rgba(225,29,46,.35), transparent 52%), linear-gradient(95deg,#090b0e 48%,rgba(9,11,14,.65));">
+      <article class="slide" style="background: radial-gradient(circle at 72% 45%, rgba(225,29,46,.35), transparent 52%), linear-gradient(95deg,#090b0e 48%,rgba(9,11,14,.65));">
         <div class="wrap slide-inner">
           <span class="tag">FLAGSHIP GPU</span>
           <h2>NEXT-GEN GRAPHICS & BUILDS.</h2>
@@ -43,7 +42,7 @@
         </div>
       </article>
 
-      <article class="slide" style="--bg: radial-gradient(circle at 72% 45%, rgba(34,197,94,.24), transparent 52%), linear-gradient(95deg,#071117 48%,rgba(7,17,23,.68));">
+      <article class="slide" style="background: radial-gradient(circle at 72% 45%, rgba(34,197,94,.24), transparent 52%), linear-gradient(95deg,#071117 48%,rgba(7,17,23,.68));">
         <div class="wrap slide-inner">
           <span class="tag">VNE ENTERPRISE</span>
           <h2>CCTV, NETWORKING & POS KITS.</h2>
@@ -55,7 +54,6 @@
 
     <button class="slide-arrow prev" id="prevSlide" aria-label="Previous slide">&lsaquo;</button>
     <button class="slide-arrow next" id="nextSlide" aria-label="Next slide">&rsaquo;</button>
-
     <div class="slide-bars" id="slideBars" role="tablist" aria-label="Slide indicators"></div>
   </section>
 
@@ -79,6 +77,7 @@
     <div id="productGrid" class="grid"></div>
   </main>
 
+  <!-- Cart Drawer -->
   <aside id="cartDrawer" class="drawer">
     <div class="drawer-head">
       <h3>Your Cart</h3>
@@ -92,8 +91,50 @@
       <button id="whatsappOrderBtn" class="wa-btn">Order on WhatsApp</button>
     </div>
   </aside>
-  <div id="overlay" class="overlay"></div>
 
+  <!-- Hidden Admin Panel Modal (Only visible via ?admin=1 or Ctrl+Shift+A) -->
+  <div id="adminModal" class="admin-modal">
+    <div class="admin-box">
+      <div class="drawer-head">
+        <h3>VNE Admin Panel</h3>
+        <button id="closeAdmin">&times;</button>
+      </div>
+
+      <!-- Login View -->
+      <div id="adminLoginView" class="admin-body">
+        <p style="color:#94a3b8;font-size:13px;margin-bottom:10px;">Enter Admin Password to manage products:</p>
+        <input id="adminPasswordInput" type="password" placeholder="Admin Password" />
+        <button id="adminLoginBtn" class="cta" style="width:100%;margin-top:8px;">Unlock Panel</button>
+        <p id="adminError" style="color:#ef4444;font-size:12px;margin-top:6px;"></p>
+      </div>
+
+      <!-- Dashboard View -->
+      <div id="adminDashView" class="admin-body" style="display:none;">
+        <h4>Add New Product</h4>
+        <form id="addProductForm" class="admin-form">
+          <input id="pName" placeholder="Product Name (e.g. 24-Port PoE Switch)" required />
+          <select id="pCat" required>
+            <option value="Networking">Networking</option>
+            <option value="Laptops & PCs">Laptops & PCs</option>
+            <option value="GPUs & PCs">GPUs & PCs</option>
+            <option value="CCTV">CCTV</option>
+            <option value="POS & Software">POS & Software</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+          <input id="pPrice" type="number" placeholder="Price in PKR (e.g. 18500)" required />
+          <input id="pImage" type="url" placeholder="Image URL (https://...)" />
+          <textarea id="pDesc" rows="2" placeholder="Short description..." required></textarea>
+          <button type="submit" class="wa-btn">Add Product</button>
+        </form>
+
+        <hr style="border-color:#262b36;margin:16px 0;" />
+        <h4>Manage Existing Products</h4>
+        <div id="adminProductList" class="admin-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay" class="overlay"></div>
   <script src="app.js"></script>
 </body>
 </html>
