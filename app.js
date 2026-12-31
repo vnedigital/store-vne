@@ -1,158 +1,250 @@
-const WHATSAPP_NUMBER = "923001234567"; // Apna WhatsApp number yahan dalein
+const ADMIN_PASS = "vneadmin2027"; // Apna password yahan change kar sakte hain
+const WHATSAPP_NUMBER = "923000000000"; // Apna WhatsApp number daalein (92 ke sath)
 
-const products = [
-  { id: 1, name: "RTX Gaming Laptop 16\"", category: "Laptops & PCs", price: 385000, desc: "High-refresh panel, RGB keyboard, ready for gaming & dev." },
-  { id: 2, name: "RTX Graphics Card 12GB", category: "GPUs & PCs", price: 215000, desc: "Dual-fan OC edition for 1440p gaming and rendering." },
-  { id: 3, name: "Tiandy 2MP IP CCTV Camera", category: "CCTV", price: 7500, desc: "Night vision outdoor bullet camera with PoE support." },
-  { id: 4, name: "8-Channel PoE NVR Kit", category: "CCTV", price: 22500, desc: "Reliable NVR recorder for office and shop security." },
-  { id: 5, name: "Gigabit 8-Port Network Switch", category: "Networking", price: 6800, desc: "High-speed unmanaged LAN switch for office setups." },
-  { id: 6, name: "VNE Retail & POS Software", category: "POS & Software", price: 25000, desc: "Desktop + Web billing, stock & invoice system." },
-  { id: 7, name: "Thermal Receipt Printer 80mm", category: "Accessories", price: 14500, desc: "Fast USB + LAN billing printer for POS counters." }
+const defaultProducts = [
+  {
+    id: 1,
+    name: 'RTX Gaming Laptop 16"',
+    cat: 'Laptops & PCs',
+    price: 385000,
+    desc: 'High-refresh panel, RGB keyboard, ready for gaming & dev.',
+    img: 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&q=80'
+  },
+  {
+    id: 2,
+    name: 'RTX Graphics Card 12GB',
+    cat: 'GPUs & PCs',
+    price: 215000,
+    desc: 'Dual-fan OC edition for 1440p gaming and render rig.',
+    img: 'https://images.unsplash.com/photo-1591488320449-011701bb6704?w=600&q=80'
+  },
+  {
+    id: 3,
+    name: 'Tiandy 2MP IP CCTV Camera',
+    cat: 'CCTV',
+    price: 7500,
+    desc: 'Night vision outdoor bullet camera with PoE support.',
+    img: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&q=80'
+  },
+  {
+    id: 4,
+    name: '8-Channel PoE NVR Kit',
+    cat: 'CCTV',
+    price: 27500,
+    desc: 'Reliable NVR recorder for office and shop security.',
+    img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80'
+  },
+  {
+    id: 5,
+    name: 'Gigabit 8-Port Network Switch',
+    cat: 'Networking',
+    price: 6800,
+    desc: 'High-speed unmanaged LAN switch for office setups.',
+    img: 'https://images.unsplash.com/photo-1544197151-b92676177a8c?w=600&q=80'
+  },
+  {
+    id: 6,
+    name: 'VNE Retail & POS Software',
+    cat: 'POS & Software',
+    price: 25000,
+    desc: 'Desktop + Web billing, stock & invoice system.',
+    img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80'
+  },
+  {
+    id: 7,
+    name: 'Thermal Receipt Printer 80mm',
+    cat: 'Accessories',
+    price: 14500,
+    desc: 'Fast USB + LAN billing printer for POS counters.',
+    img: 'https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=600&q=80'
+  }
 ];
 
+let products = JSON.parse(localStorage.getItem('vne_products')) || defaultProducts;
 let cart = [];
-let activeCategory = "All";
-let currentSlide = 0;
+let currentCat = 'All';
 
-const slidesTrack = document.getElementById("slidesTrack");
-const slideCount = slidesTrack.children.length;
-const slideBars = document.getElementById("slideBars");
-const heroSlider = document.getElementById("heroSlider");
+const productGrid = document.getElementById('productGrid');
+const searchInput = document.getElementById('searchInput');
+const cartCount = document.getElementById('cartCount');
+const cartItems = document.getElementById('cartItems');
+const cartTotal = document.getElementById('cartTotal');
+const cartDrawer = document.getElementById('cartDrawer');
+const overlay = document.getElementById('overlay');
 
-function renderBars() {
-  slideBars.innerHTML = Array.from({ length: slideCount }, (_, i) =>
-    `<button class="slide-bar ${i === currentSlide ? "active" : ""}" aria-label="Go to slide ${i + 1}" onclick="goToSlide(${i})"></button>`
-  ).join("");
-}
-
-function goToSlide(index) {
-  currentSlide = (index + slideCount) % slideCount;
-  slidesTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
-  renderBars();
-}
-
-document.getElementById("prevSlide").addEventListener("click", () => goToSlide(currentSlide - 1));
-document.getElementById("nextSlide").addEventListener("click", () => goToSlide(currentSlide + 1));
-
-let autoSlide = setInterval(() => goToSlide(currentSlide + 1), 5000);
-heroSlider.addEventListener("mouseenter", () => clearInterval(autoSlide));
-heroSlider.addEventListener("mouseleave", () => {
-  clearInterval(autoSlide);
-  autoSlide = setInterval(() => goToSlide(currentSlide + 1), 5000);
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft") goToSlide(currentSlide - 1);
-  if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
-});
-
-const productGrid = document.getElementById("productGrid");
-const cartCount = document.getElementById("cartCount");
-const cartItems = document.getElementById("cartItems");
-const cartTotal = document.getElementById("cartTotal");
-const cartDrawer = document.getElementById("cartDrawer");
-const overlay = document.getElementById("overlay");
-const searchInput = document.getElementById("searchInput");
-
-const formatPKR = (n) => "PKR " + n.toLocaleString("en-PK");
-
-function setCategory(cat) {
-  activeCategory = cat;
-  document.querySelectorAll(".exp-item").forEach((el) => {
-    el.classList.toggle("active", el.dataset.cat === cat);
-  });
-  renderProducts();
+function saveProducts() {
+  localStorage.setItem('vne_products', JSON.stringify(products));
 }
 
 function renderProducts() {
-  const q = searchInput.value.toLowerCase().trim();
-  const list = products.filter((p) => {
-    const okCat = activeCategory === "All" || p.category === activeCategory;
-    const okQ = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
-    return okCat && okQ;
+  const q = searchInput.value.toLowerCase();
+  const filtered = products.filter(p => {
+    const matchCat = currentCat === 'All' || p.cat === currentCat;
+    const matchQ = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+    return matchCat && matchQ;
   });
 
-  productGrid.innerHTML = list.length
-    ? list.map((p) => `
-      <div class="card">
-        <div>
-          <span class="card-badge">${p.category}</span>
-          <h3>${p.name}</h3>
-          <p>${p.desc}</p>
-        </div>
-        <div class="card-bottom">
-          <strong>${formatPKR(p.price)}</strong>
-          <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
-        </div>
-      </div>`).join("")
-    : "<p>No matching products.</p>";
+  productGrid.innerHTML = filtered.map(p => `
+    <article class="card">
+      <div class="card-img-wrap">
+        <img src="${p.img || 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80'}" alt="${p.name}" loading="lazy" />
+      </div>
+      <span class="cat">${p.cat}</span>
+      <h3>${p.name}</h3>
+      <p>${p.desc}</p>
+      <div class="card-foot">
+        <strong>PKR ${Number(p.price).toLocaleString()}</strong>
+        <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+      </div>
+    </article>
+  `).join('');
 }
 
-function addToCart(id) {
-  const item = cart.find((x) => x.id === id);
-  if (item) item.qty += 1;
-  else {
-    const p = products.find((x) => x.id === id);
-    cart.push({ ...p, qty: 1 });
-  }
-  updateCart();
-}
-
-function changeQty(id, d) {
-  const item = cart.find((x) => x.id === id);
+window.addToCart = (id) => {
+  const item = products.find(p => p.id === id);
   if (!item) return;
-  item.qty += d;
-  if (item.qty <= 0) cart = cart.filter((x) => x.id !== id);
-  updateCart();
-}
+  const existing = cart.find(c => c.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...item, qty: 1 });
+  updateCartUI();
+};
 
-function updateCart() {
+function updateCartUI() {
   cartCount.textContent = cart.reduce((s, i) => s + i.qty, 0);
-  cartTotal.textContent = formatPKR(cart.reduce((s, i) => s + i.price * i.qty, 0));
-  cartItems.innerHTML = cart.length
-    ? cart.map((i) => `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <div><strong>${i.name}</strong><br><small>${formatPKR(i.price)} x ${i.qty}</small></div>
-        <div>
-          <button onclick="changeQty(${i.id},-1)">-</button>
-          <span style="margin:0 6px;">${i.qty}</span>
-          <button onclick="changeQty(${i.id},1)">+</button>
-        </div>
-      </div>`).join("")
-    : "<p>Cart is empty.</p>";
+  cartTotal.textContent = 'PKR ' + cart.reduce((s, i) => s + i.price * i.qty, 0).toLocaleString();
+  cartItems.innerHTML = cart.map(i => `
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;">
+      <div><strong>${i.name}</strong><br><small>x${i.qty} • PKR ${i.price.toLocaleString()}</small></div>
+      <button onclick="removeFromCart(${i.id})" style="background:none;border:none;color:#ef4444;cursor:pointer;">&times;</button>
+    </div>
+  `).join('') || '<p style="color:#94a3b8;font-size:13px;">Cart is empty.</p>';
 }
 
-function toggleCart(open) {
-  cartDrawer.classList.toggle("open", open);
-  overlay.classList.toggle("show", open);
+window.removeFromCart = (id) => {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+};
+
+// Category & Search
+document.querySelectorAll('.exp-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.exp-item').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    renderProducts();
+  });
+});
+searchInput.addEventListener('input', renderProducts);
+
+// Cart Drawer
+document.getElementById('cartBtn').onclick = () => { cartDrawer.classList.add('open'); overlay.classList.add('show'); };
+document.getElementById('closeCart').onclick = () => { cartDrawer.classList.remove('open'); overlay.classList.remove('show'); };
+overlay.onclick = () => {
+  cartDrawer.classList.remove('open');
+  adminModal.classList.remove('open');
+  overlay.classList.remove('show');
+};
+
+document.getElementById('whatsappOrderBtn').onclick = () => {
+  if (!cart.length) return alert('Cart is empty!');
+  const name = document.getElementById('customerName').value || 'Customer';
+  const addr = document.getElementById('customerAddress').value || 'Pakistan';
+  const list = cart.map(i => `- ${i.name} (x${i.qty}) = PKR ${(i.price * i.qty).toLocaleString()}`).join('%0A');
+  const total = cartTotal.textContent;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=Order from ${name}%0AAddress: ${addr}%0A%0A${list}%0A%0ATotal: ${total}`, '_blank');
+};
+
+// Hero Slider
+let slideIdx = 0;
+const track = document.getElementById('slidesTrack');
+const slides = track.children;
+const bars = document.getElementById('slideBars');
+for (let i = 0; i < slides.length; i++) {
+  const b = document.createElement('button');
+  b.onclick = () => goSlide(i);
+  bars.appendChild(b);
+}
+function goSlide(i) {
+  slideIdx = (i + slides.length) % slides.length;
+  track.style.transform = `translateX(-${slideIdx * 100}%)`;
+  [...bars.children].forEach((b, idx) => b.classList.toggle('active', idx === slideIdx));
+}
+document.getElementById('prevSlide').onclick = () => goSlide(slideIdx - 1);
+document.getElementById('nextSlide').onclick = () => goSlide(slideIdx + 1);
+goSlide(0);
+
+// ================= HIDDEN ADMIN PANEL =================
+const adminModal = document.getElementById('adminModal');
+const adminLoginView = document.getElementById('adminLoginView');
+const adminDashView = document.getElementById('adminDashView');
+const adminProductList = document.getElementById('adminProductList');
+
+function openAdminModal() {
+  adminModal.classList.add('open');
+  overlay.classList.add('show');
+}
+document.getElementById('closeAdmin').onclick = () => {
+  adminModal.classList.remove('open');
+  overlay.classList.remove('show');
+};
+
+// Trigger 1: URL ?admin=1
+if (new URLSearchParams(window.location.search).get('admin') === '1') {
+  openAdminModal();
+}
+// Trigger 2: Ctrl + Shift + A
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+    e.preventDefault();
+    openAdminModal();
+  }
+});
+
+document.getElementById('adminLoginBtn').onclick = () => {
+  const val = document.getElementById('adminPasswordInput').value;
+  if (val === ADMIN_PASS) {
+    adminLoginView.style.display = 'none';
+    adminDashView.style.display = 'block';
+    renderAdminList();
+  } else {
+    document.getElementById('adminError').textContent = 'Wrong password!';
+  }
+};
+
+function renderAdminList() {
+  adminProductList.innerHTML = products.map(p => `
+    <div class="admin-item">
+      <div><strong>${p.name}</strong><br><small style="color:#94a3b8;">${p.cat} • PKR ${Number(p.price).toLocaleString()}</small></div>
+      <button class="admin-del-btn" onclick="deleteProduct(${p.id})">Delete</button>
+    </div>
+  `).join('');
 }
 
-document.getElementById("cartBtn").addEventListener("click", () => toggleCart(true));
-document.getElementById("closeCart").addEventListener("click", () => toggleCart(false));
-overlay.addEventListener("click", () => toggleCart(false));
-searchInput.addEventListener("input", renderProducts);
+window.deleteProduct = (id) => {
+  if (!confirm('Delete this product?')) return;
+  products = products.filter(p => p.id !== id);
+  saveProducts();
+  renderProducts();
+  renderAdminList();
+};
 
-document.querySelectorAll(".exp-item").forEach((btn) => {
-  btn.addEventListener("click", () => setCategory(btn.dataset.cat));
-});
+document.getElementById('addProductForm').onsubmit = (e) => {
+  e.preventDefault();
+  const newProd = {
+    id: Date.now(),
+    name: document.getElementById('pName').value.trim(),
+    cat: document.getElementById('pCat').value,
+    price: Number(document.getElementById('pPrice').value),
+    img: document.getElementById('pImage').value.trim(),
+    desc: document.getElementById('pDesc').value.trim()
+  };
+  products.unshift(newProd);
+  saveProducts();
+  renderProducts();
+  renderAdminList();
+  e.target.reset();
+  alert('Product added successfully!');
+};
 
-document.querySelectorAll("[data-jump-cat]").forEach((link) => {
-  link.addEventListener("click", () => setCategory(link.dataset.jumpCat));
-});
-
-document.getElementById("whatsappOrderBtn").addEventListener("click", () => {
-  if (!cart.length) return alert("Cart mein koi item add karein.");
-  const name = document.getElementById("customerName").value.trim() || "Customer";
-  const addr = document.getElementById("customerAddress").value.trim() || "Not provided";
-  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-
-  let msg = "Salam VNE Store! Order details:\n\n";
-  cart.forEach((i, idx) => { msg += `${idx + 1}. ${i.name} (x${i.qty}) - ${formatPKR(i.price * i.qty)}\n`; });
-  msg += `\n*Total:* ${formatPKR(total)}\n*Name:* ${name}\n*Address:* ${addr}`;
-
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-});
-
-renderBars();
 renderProducts();
-updateCart();
+updateCartUI();
