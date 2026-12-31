@@ -44,6 +44,7 @@
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
+      min-height: 86px;
     }
     .vne-brand {
       display: inline-flex;
@@ -57,13 +58,13 @@
     .vne-brand span { color: #e11d2e; }
     .brand-logo {
       display: block;
-      height: 54px;
+      height: 68px;
       width: auto;
-      max-width: 240px;
+      max-width: 280px;
       object-fit: contain;
       background: #ffffff;
-      padding: 5px 12px;
-      border-radius: 7px;
+      padding: 6px 14px;
+      border-radius: 8px;
       border: 1px solid #d1d5db;
     }
     .brand-fallback {
@@ -475,7 +476,7 @@
       .vne-footer-meta { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      .brand-logo { height: 44px; max-width: 190px; padding: 4px 10px; }
+      .brand-logo { height: 52px; max-width: 220px; padding: 5px 12px; }
       .brand-fallback { font-size: 1.05rem; }
       .vne-gallery { grid-template-columns: 1fr; }
       .vne-thumbs { flex-direction: row; order: 2; }
@@ -502,7 +503,7 @@
     <div class="wrap vne-header-inner">
       <a class="vne-brand" href="index.html">
         <img
-          src="./final.vne%20store%20logo.png?v=5"
+          src="./final.vne%20store%20logo.png?v=6"
           alt="VNE Store"
           class="brand-logo"
           onload="var f=this.nextElementSibling;if(f)f.style.display='none';"
