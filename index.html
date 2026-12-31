@@ -13,11 +13,13 @@
     <div class="wrap nav">
       <a class="brand" href="#">
         <img
-          src="./vne-store-logo.jpg?v=3"
+          src="./vne-store-logo.jpg?v=4"
           alt="VNE Store"
           class="brand-logo"
-          onerror="this.remove(); this.parentElement.innerHTML='VNE<span>STORE</span>';"
+          onload="var f=this.nextElementSibling;if(f)f.style.display='none';"
+          onerror="this.style.display='none';var f=this.nextElementSibling;if(f)f.style.display='inline';"
         />
+        <span class="brand-fallback">VNE<span>STORE</span></span>
       </a>
       <nav class="links">
         <a href="#explore">Categories</a>
