@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VNE Store | Hardware, Networking & POS</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body class="msi-theme">
   <div class="promo-bar">Karachi & Pakistan Delivery • WhatsApp Orders in PKR</div>
@@ -31,40 +31,61 @@
     </div>
   </header>
 
-  <!-- Hero Slider (MSI-style) -->
-  <section class="slider-wrap" id="heroSlider" aria-label="Featured Promotions">
-    <div class="slides" id="slidesTrack">
-      <article class="slide" style="background: linear-gradient(95deg, #050814 38%, rgba(5,8,20,0.45) 70%, rgba(5,8,20,0.2) 100%), radial-gradient(circle at 75% 45%, rgba(225,29,46,.32), transparent 55%);">
-        <div class="wrap slide-inner">
-          <span class="tag">NEW ARRIVAL</span>
-          <h2>PLAY 2027 ON ULTRA.</h2>
-          <p>RTX gaming laptops, creator rigs, and high-refresh displays ready for dispatch.</p>
-          <a href="#products" class="cta" data-jump-cat="Laptops & PCs">Shop Laptops</a>
-        </div>
-      </article>
+  <!-- Hero Slider (New Banner with Image) -->
+  <section class="hero-section">
+    <div class="wrap">
+      <div class="slider-wrap" id="heroSlider" aria-label="Featured Promotions">
+        <div class="slides" id="slidesTrack">
+          <article class="slide slide-img">
+            <img src="./hero-ultra.jpg?v=1" alt="RTX Gaming Laptop, Desktop Rig, GPU and Router" class="slide-bg" />
+            <div class="slide-overlay"></div>
+            <div class="slide-inner">
+              <div class="slide-copy">
+                <span class="tag">NEW ARRIVAL</span>
+                <h2>PLAY 2027 ON ULTRA.</h2>
+                <p>RTX Gaming Laptops, Creator Rigs, and High-Refresh Displays Ready for Dispatch.</p>
+                <div class="slide-actions">
+                  <a href="#products" class="cta" data-jump-cat="Laptops & PCs">Shop Laptops &rarr;</a>
+                  <a href="#explore" class="cta-ghost">Browse Categories</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-      <article class="slide" style="background: radial-gradient(circle at 72% 45%, rgba(225,29,46,.35), transparent 52%), linear-gradient(95deg,#090b0e 48%,rgba(9,11,14,.65));">
-        <div class="wrap slide-inner">
-          <span class="tag">FLAGSHIP GPU</span>
-          <h2>NEXT-GEN GRAPHICS & BUILDS.</h2>
-          <p>Custom workstations, GPUs, motherboards, and power supplies priced in PKR.</p>
-          <a href="#products" class="cta" data-jump-cat="GPUs & PCs">Explore GPUs</a>
-        </div>
-      </article>
+          <article class="slide slide-2">
+            <div class="slide-inner">
+              <div class="slide-copy">
+                <span class="tag">FLAGSHIP GPU</span>
+                <h2>NEXT-GEN GRAPHICS &amp; BUILDS.</h2>
+                <p>Custom workstations, GPUs, motherboards, and power supplies priced in PKR.</p>
+                <div class="slide-actions">
+                  <a href="#products" class="cta" data-jump-cat="GPUs & PCs">Explore GPUs &rarr;</a>
+                  <a href="#explore" class="cta-ghost">All Components</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
-      <article class="slide" style="background: radial-gradient(circle at 72% 45%, rgba(34,197,94,.24), transparent 52%), linear-gradient(95deg,#071117 48%,rgba(7,17,23,.68));">
-        <div class="wrap slide-inner">
-          <span class="tag">VNE ENTERPRISE</span>
-          <h2>CCTV, NETWORKING & POS KITS.</h2>
-          <p>Tiandy IP cameras, PoE NVRs, switches, and retail billing counters.</p>
-          <a href="#products" class="cta" data-jump-cat="CCTV">View Packages</a>
+          <article class="slide slide-3">
+            <div class="slide-inner">
+              <div class="slide-copy">
+                <span class="tag">VNE ENTERPRISE</span>
+                <h2>CCTV, NETWORKING &amp; POS KITS.</h2>
+                <p>Tiandy IP cameras, PoE NVRs, switches, and retail billing counters.</p>
+                <div class="slide-actions">
+                  <a href="#products" class="cta" data-jump-cat="CCTV">View Packages &rarr;</a>
+                  <a href="#explore" class="cta-ghost">Networking &amp; POS</a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
-      </article>
+
+        <button class="slide-arrow prev" id="prevSlide" type="button" aria-label="Previous slide">&lsaquo;</button>
+        <button class="slide-arrow next" id="nextSlide" type="button" aria-label="Next slide">&rsaquo;</button>
+        <div class="slide-bars" id="slideBars" role="tablist" aria-label="Slide indicators"></div>
+      </div>
     </div>
-
-    <button class="slide-arrow prev" id="prevSlide" aria-label="Previous slide">&lsaquo;</button>
-    <button class="slide-arrow next" id="nextSlide" aria-label="Next slide">&rsaquo;</button>
-    <div class="slide-bars" id="slideBars" role="tablist" aria-label="Slide indicators"></div>
   </section>
 
   <!-- Explore Products Strip -->
@@ -87,7 +108,7 @@
     <div id="productGrid" class="grid"></div>
   </main>
 
-  <!-- Reference-Structured Dark Perks Strip -->
+  <!-- Perks Strip -->
   <section class="vne-perks">
     <div class="wrap vne-perks-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
       <div class="vne-perk">
@@ -114,7 +135,7 @@
     </div>
   </section>
 
-  <!-- Reference-Structured Dark Footer -->
+  <!-- Footer -->
   <footer class="vne-footer">
     <div class="wrap vne-footer-grid">
       <div>
