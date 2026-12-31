@@ -13,18 +13,18 @@ body.msi-theme { background: var(--bg); color: var(--txt); }
 
 .promo-bar { background: var(--red); color: #fff; text-align: center; font-size: 12px; font-weight: 700; padding: 6px; }
 .topbar { position: sticky; top: 0; z-index: 40; background: rgba(11,13,16,.95); border-bottom: 1px solid var(--line); }
-.nav { display: flex; align-items: center; gap: 14px; min-height: 60px; flex-wrap: wrap; }
+.nav { display: flex; align-items: center; gap: 14px; min-height: 70px; flex-wrap: wrap; padding: 6px 0; }
 .brand { display: inline-flex; align-items: center; color: #fff; text-decoration: none; font-weight: 900; letter-spacing: 1px; font-size: 1.15rem; }
 .brand span { color: var(--red); }
 .brand-logo {
   display: block;
-  height: 40px;
+  height: 54px;
   width: auto;
-  max-width: 175px;
+  max-width: 240px;
   object-fit: contain;
   background: #ffffff;
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: 5px 12px;
+  border-radius: 7px;
   border: 1px solid #d1d5db;
 }
 .brand-fallback {
@@ -669,7 +669,7 @@ body.msi-theme { background: var(--bg); color: var(--txt); }
   .vne-footer-meta { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .brand-logo { height: 34px; max-width: 145px; padding: 3px 8px; }
+  .brand-logo { height: 44px; max-width: 190px; padding: 4px 10px; }
   .brand-fallback { font-size: 1rem; }
   .pdp-gallery { grid-template-columns: 1fr; }
   .pdp-thumbs { flex-direction: row; order: 2; }
