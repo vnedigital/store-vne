@@ -136,8 +136,41 @@ function openProductModal(id) {
     : [p.cat || 'General Hardware', 'Karachi & Nationwide Dispatch', 'WhatsApp Order Support in PKR']
   ).map(line => `<li>${line}</li>`).join('');
 
+  // Additional Information
+  const addInfoEl = document.getElementById('pdpAdditionalInfo');
+  if (addInfoEl) {
+    const infoRows = [
+      { label: 'Category', value: p.cat || 'General' },
+      { label: 'Availability', value: p.stock || 'In Stock' },
+      { label: 'SKU', value: p.sku || `VNE-${p.id}` },
+      { label: 'Delivery', value: 'Karachi & Pakistan (PKR)' }
+    ];
+    addInfoEl.innerHTML = infoRows.map(r => `
+      <div class="pdp-info-row"><span>${r.label}</span><strong>${r.value}</strong></div>
+    `).join('');
+  }
+
+  // Related Products
+  const relGrid = document.getElementById('pdpRelatedGrid');
+  if (relGrid) {
+    const sameCat = products.filter(x => x.id !== p.id && (x.cat || '').toLowerCase() === (p.cat || '').toLowerCase());
+    const others = products.filter(x => x.id !== p.id && (x.cat || '').toLowerCase() !== (p.cat || '').toLowerCase());
+    const related = [...sameCat, ...others].slice(0, 4);
+
+    relGrid.innerHTML = related.length ? related.map(r => `
+      <article class="rel-card" data-rel-id="${r.id}">
+        <img src="${r.img || fallbackImg}" alt="${r.name}" loading="lazy" />
+        <small>${r.cat || 'Hardware'}</small>
+        <h4>${r.name}</h4>
+        <strong>PKR ${Number(r.price).toLocaleString()}</strong>
+        <button type="button" class="rel-add-btn">Add to Cart</button>
+      </article>
+    `).join('') : '<p style="color:#94a3b8;font-size:13px;">Aur products admin panel se add karein.</p>';
+  }
+
   pdpModal.classList.add('open');
   pdpModal.setAttribute('aria-hidden', 'false');
+  pdpModal.querySelector('.pdp-box')?.scrollTo({ top: 0, behavior: 'smooth' });
   if (overlay) overlay.classList.add('show');
 }
 
@@ -158,6 +191,21 @@ productGrid?.addEventListener('click', (e) => {
   if (addBtn) {
     e.stopPropagation();
     addToCart(id, 1);
+    return;
+  }
+  openProductModal(id);
+});
+
+pdpModal?.addEventListener('click', (e) => {
+  const addBtn = e.target.closest('.rel-add-btn');
+  const card = e.target.closest('.rel-card[data-rel-id]');
+  if (!card) return;
+  const id = Number(card.dataset.relId);
+  if (addBtn) {
+    e.stopPropagation();
+    addToCart(id, 1);
+    cartDrawer?.classList.add('open');
+    overlay?.classList.add('show');
     return;
   }
   openProductModal(id);
