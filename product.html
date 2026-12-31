@@ -5,88 +5,120 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Product Details | VNE Store</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pdp-light.css" />
 </head>
-<body class="msi-theme">
-  <div class="promo-bar">Karachi &amp; Pakistan Delivery • WhatsApp Orders in PKR</div>
+<body class="aga-pdp">
+  <div class="aga-topbar">
+    <div class="wrap aga-topbar-inner">
+      <span>Karachi &amp; Pakistan Delivery • WhatsApp Orders in PKR</span>
+      <a href="index.html">VNE Store Home</a>
+    </div>
+  </div>
 
-  <header class="topbar">
-    <div class="wrap nav">
-      <a class="brand" href="index.html">VNE<span>STORE</span></a>
-      <nav class="links">
-        <a href="index.html#explore">Categories</a>
-        <a href="index.html#products">Products</a>
-      </nav>
-      <a class="cart" href="index.html">Back to Store</a>
+  <header class="aga-header">
+    <div class="wrap aga-header-inner">
+      <a class="aga-brand" href="index.html">VNE<span>STORE</span></a>
+      <form class="aga-search" action="index.html" method="get">
+        <input type="search" name="q" placeholder="Search for products..." />
+        <button type="submit" aria-label="Search">Search</button>
+      </form>
+      <div class="aga-header-actions">
+        <a href="admin.html">Admin</a>
+        <a class="aga-cart-link" href="index.html">Store Cart</a>
+      </div>
     </div>
   </header>
 
-  <main class="wrap section">
-    <div id="pdpBreadcrumb" class="pdp-crumb">Home / Store</div>
+  <nav class="aga-catbar">
+    <div class="wrap aga-catbar-inner">
+      <a class="aga-browse" href="index.html#explore">Browse Categories</a>
+      <a href="index.html#products">Networking</a>
+      <a href="index.html#products">Laptops &amp; PCs</a>
+      <a href="index.html#products">GPUs &amp; PCs</a>
+      <a href="index.html#products">CCTV</a>
+      <a href="index.html#products">POS &amp; Software</a>
+      <a href="index.html#products">Accessories</a>
+    </div>
+  </nav>
 
-    <div class="pdp-grid">
-      <div class="pdp-gallery">
-        <div id="pdpThumbs" class="pdp-thumbs"></div>
-        <div class="pdp-stage">
-          <span id="pdpBadge" class="pdp-badge" style="display:none;"></span>
+  <main class="wrap aga-main">
+    <div class="aga-crumb-row">
+      <div id="pdpBreadcrumb" class="aga-crumb">Home / Store</div>
+      <a href="index.html" class="aga-back">&larr; Back to Store</a>
+    </div>
+
+    <div class="aga-pdp-grid">
+      <div class="aga-gallery">
+        <div id="pdpThumbs" class="aga-thumbs"></div>
+        <div class="aga-stage">
+          <span id="pdpBadge" class="aga-badge" style="display:none;"></span>
           <img id="pdpMainImg" src="" alt="" />
         </div>
       </div>
 
-      <div class="pdp-info">
+      <div class="aga-info">
         <h1 id="pdpTitle">Loading...</h1>
-        <p id="pdpShortDesc" class="pdp-short"></p>
+        <p id="pdpShortDesc" class="aga-short"></p>
 
-        <div class="pdp-price-row">
-          <span id="pdpOldPrice" class="pdp-old-price" style="display:none;"></span>
-          <strong id="pdpPrice" class="pdp-price"></strong>
+        <div class="aga-price-row">
+          <span id="pdpOldPrice" class="aga-old-price" style="display:none;"></span>
+          <strong id="pdpPrice" class="aga-price"></strong>
         </div>
 
-        <div class="pdp-actions">
-          <div class="qty-box">
-            <button type="button" id="qtyMinus">−</button>
+        <div class="aga-actions">
+          <div class="aga-qty">
+            <button type="button" id="qtyMinus">&minus;</button>
             <input type="number" id="qtyInput" value="1" min="1" />
             <button type="button" id="qtyPlus">+</button>
           </div>
-          <button type="button" id="waBuyBtn" class="wa-btn">Order on WhatsApp</button>
+          <button type="button" id="addCartBtn" class="aga-btn-blue">ADD TO CART</button>
+          <button type="button" id="waBuyBtn" class="aga-btn-dark">BUY NOW (WHATSAPP)</button>
         </div>
 
-        <div class="pdp-trust">
-          <small>Guaranteed Safe Checkout • Karachi &amp; Pakistan Delivery</small>
-          <div class="pdp-badges">
+        <div class="aga-meta-line">
+          <span>SKU: <strong id="pdpSku">-</strong></span>
+          <span>Availability: <strong id="pdpStock">In Stock</strong></span>
+        </div>
+
+        <div class="aga-trust">
+          <small>Guaranteed Safe Checkout</small>
+          <div class="aga-pay-row">
             <span>EasyPaisa</span>
             <span>JazzCash</span>
             <span>COD</span>
-            <span>Bank / Card</span>
+            <span>VISA / MasterCard</span>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="pdp-specs">
-      <h3>Features &amp; Compatibility</h3>
-      <ul id="pdpFeatures"></ul>
-    </div>
+    <section class="aga-section">
+      <h2>Features &amp; Compatibility</h2>
+      <ul id="pdpFeatures" class="aga-bullets"></ul>
+    </section>
 
-    <div class="pdp-extra">
-      <h3>Additional Information</h3>
-      <div id="pdpAdditionalInfo" class="pdp-info-grid"></div>
-    </div>
+    <section class="aga-section">
+      <h2>Additional Information</h2>
+      <div id="pdpAdditionalInfo" class="aga-info-table"></div>
+    </section>
 
-    <div class="pdp-related">
-      <h3>Related Products</h3>
-      <div id="pdpRelatedGrid" class="pdp-related-grid"></div>
-    </div>
-
-    <div class="pdp-perks">
-      <div class="perk"><strong>Free Shipping</strong><span>Orders over PKR 5,000</span></div>
-      <div class="perk"><strong>24/7 Support</strong><span>WhatsApp &amp; IT Desk</span></div>
-      <div class="perk"><strong>Online Payment</strong><span>EasyPaisa, JazzCash &amp; Bank</span></div>
-      <div class="perk"><strong>Fast Delivery</strong><span>Karachi &amp; Nationwide</span></div>
-    </div>
+    <section class="aga-section">
+      <h2>Related Products</h2>
+      <div id="pdpRelatedGrid" class="aga-related-grid"></div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
+  <section class="aga-perks">
+    <div class="wrap aga-perks-grid">
+      <div class="aga-perk"><strong>Free Shipping</strong><span>Orders over PKR 5,000</span></div>
+      <div class="aga-perk"><strong>24/7 Support</strong><span>WhatsApp &amp; IT Desk</span></div>
+      <div class="aga-perk"><strong>Online Payment</strong><span>EasyPaisa, JazzCash &amp; Bank</span></div>
+      <div class="aga-perk"><strong>Fast Delivery</strong><span>Karachi &amp; Nationwide</span></div>
+    </div>
+  </section>
+
+  <footer class="aga-footer">
+    <div class="wrap aga-footer-grid">
       <div>
         <h4>Products</h4>
         <a href="index.html#products">Networking</a>
@@ -102,9 +134,13 @@
       </div>
       <div>
         <h4>Contact Us</h4>
-        <a href="index.html">Nazimabad, Karachi, Pakistan</a>
-        <a href="index.html">WhatsApp Orders in PKR</a>
+        <span>Nazimabad, Karachi, Pakistan</span>
+        <span>WhatsApp Orders in PKR</span>
       </div>
+    </div>
+    <div class="wrap aga-footer-bottom">
+      <span>VNE Store • Hardware, Networking &amp; POS</span>
+      <span>Payment: EasyPaisa • JazzCash • COD • Bank</span>
     </div>
   </footer>
 
