@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VNE Store | Admin Panel</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #090b0f; color: #f8fafc; min-height: 100vh; }
+    .topbar { background: #11151d; border-bottom: 1px solid #262b36; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 800; font-size: 20px; color: #fff; text-decoration: none; }
+    .brand span { color: #e11d2e; }
+    .btn { background: #e11d2e; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .btn-sec { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 8px 14px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: 13px; }
+    .wrap { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #11151d; border: 1px solid #262b36; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2d3545; background: #0b0e14; color: #fff; font-size: 14px; }
+    .full { grid-column: 1 / -1; }
+    .preview-img { width: 120px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid #334155; margin-top: 8px; display: none; }
+    .prod-list { display: grid; gap: 10px; }
+    .prod-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #0b0e14; border: 1px solid #262b36; padding: 10px; border-radius: 10px; }
+    .prod-info { display: flex; align-items: center; gap: 12px; }
+    .prod-info img { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; background: #1e293b; }
+    .actions { display: flex; gap: 8px; }
+    .btn-edit { background: #2563eb; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+    .btn-del { background: #dc2626; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+    #loginScreen { max-width: 380px; margin: 100px auto; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="loginScreen" class="card">
+    <div class="brand" style="margin-bottom:10px;">VNE<span>STORE</span> Admin</div>
+    <p style="color:#94a3b8;font-size:13px;">Sirf admin access ke liye password enter karein</p>
+    <input id="passInput" type="password" placeholder="Enter Admin Password" style="margin:12px 0;" />
+    <button id="loginBtn" class="btn" style="width:100%;">Login</button>
+    <p id="err" style="color:#ef4444;font-size:12px;margin-top:8px;"></p>
+  </div>
+
+  <!-- Main Admin Dashboard -->
+  <div id="dashboard" style="display:none;">
+    <header class="topbar">
+      <a class="brand" href="index.html">VNE<span>STORE</span> Admin Panel</a>
+      <div style="display:flex;gap:8px;">
+        <a href="index.html" class="btn-sec">View Store</a>
+        <button id="logoutBtn" class="btn-sec">Logout</button>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <!-- Add / Edit Product Form -->
+      <div class="card">
+        <h3 id="formTitle" style="margin-top:0;">Add New Product</h3>
+        <form id="prodForm" class="grid">
+          <input type="hidden" id="editId" />
+
+          <div>
+            <label>Product Name *</label>
+            <input id="pName" placeholder="e.g. 24-Port PoE Switch" required />
+          </div>
+
+          <div>
+            <label>Category *</label>
+            <select id="pCat" required>
+              <option value="Networking">Networking</option>
+              <option value="Laptops & PCs">Laptops & PCs</option>
+              <option value="GPUs & PCs">GPUs & PCs</option>
+              <option value="CCTV">CCTV</option>
+              <option value="POS & Software">POS & Software</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Price (PKR) *</label>
+            <input id="pPrice" type="number" placeholder="e.g. 18500" required />
+          </div>
+
+          <div>
+            <label>Upload Picture (PC/Mobile se select karein)</label>
+            <input id="pFile" type="file" accept="image/*" />
+          </div>
+
+          <div class="full">
+            <label>Ya Image URL Paste karein (optional agar file upload ki hai)</label>
+            <input id="pUrl" type="url" placeholder="https://example.com/product.jpg" />
+            <img id="imgPreview" class="preview-img" alt="Preview" />
+          </div>
+
+          <div class="full">
+            <label>Description *</label>
+            <textarea id="pDesc" rows="3" placeholder="Product ki details likhein..." required></textarea>
+          </div>
+
+          <div class="full" style="display:flex;gap:10px;">
+            <button type="submit" class="btn" id="saveBtn">Save Product</button>
+            <button type="button" class="btn-sec" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Existing Products List -->
+      <div class="card">
+        <h3 style="margin-top:0;">All Products (<span id="count">0</span>)</h3>
+        <div id="prodList" class="prod-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASS = "vneadmin2027"; // Apna password yahan change karein
+    let products = JSON.parse(localStorage.getItem('vne_products')) || [];
+    let uploadedBase64 = "";
+
+    // Login check
+    if (sessionStorage.getItem('vne_admin_ok') === '1') showDashboard();
+
+    document.getElementById('loginBtn').onclick = () => {
+      if (document.getElementById('passInput').value === ADMIN_PASS) {
+        sessionStorage.setItem('vne_admin_ok', '1');
+        showDashboard();
+      } else {
+        document.getElementById('err').textContent = 'Galat password!';
+      }
+    };
+
+    document.getElementById('logoutBtn').onclick = () => {
+      sessionStorage.removeItem('vne_admin_ok');
+      location.reload();
+    };
+
+    function showDashboard() {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      renderList();
+    }
+
+    // Image Upload Preview
+    document.getElementById('pFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedBase64 = reader.result;
+        const prev = document.getElementById('imgPreview');
+        prev.src = uploadedBase64;
+        prev.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('pUrl').addEventListener('input', (e) => {
+      if (e.target.value) {
+        uploadedBase64 = "";
+        const prev = document.getElementById('imgPreview');
+        prev.src = e.target.value;
+        prev.style.display = 'block';
+      }
+    });
+
+    function saveStorage() {
+      localStorage.setItem('vne_products', JSON.stringify(products));
+    }
+
+    function renderList() {
+      document.getElementById('count').textContent = products.length;
+      document.getElementById('prodList').innerHTML = products.map(p => `
+        <div class="prod-row">
+          <div class="prod-info">
+            <img src="${p.img || ''}" alt="" />
+            <div>
+              <strong>${p.name}</strong><br>
+              <small style="color:#94a3b8;">${p.cat} • PKR ${Number(p.price).toLocaleString()}</small>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn-edit" onclick="editProduct(${p.id})">Edit</button>
+            <button class="btn-del" onclick="deleteProduct(${p.id})">Delete</button>
+          </div>
+        </div>
+      `).join('') || '<p style="color:#94a3b8;font-size:13px;">Abhi koi product nahi hai.</p>';
+    }
+
+    document.getElementById('prodForm').onsubmit = (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editId').value;
+      const imgUrl = document.getElementById('pUrl').value.trim();
+      const finalImg = uploadedBase64 || imgUrl;
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id == editId);
+        if (idx > -1) {
+          products[idx] = {
+            ...products[idx],
+            name: document.getElementById('pName').value.trim(),
+            cat: document.getElementById('pCat').value,
+            price: Number(document.getElementById('pPrice').value),
+            desc: document.getElementById('pDesc').value.trim(),
+            img: finalImg || products[idx].img
+          };
+        }
+      } else {
+        products.unshift({
+          id: Date.now(),
+          name: document.getElementById('pName').value.trim(),
+          cat: document.getElementById('pCat').value,
+          price: Number(document.getElementById('pPrice').value),
+          desc: document.getElementById('pDesc').value.trim(),
+          img: finalImg
+        });
+      }
+
+      saveStorage();
+      resetForm();
+      renderList();
+      alert('Product save ho gaya!');
+    };
+
+    window.editProduct = (id) => {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('editId').value = p.id;
+      document.getElementById('pName').value = p.name;
+      document.getElementById('pCat').value = p.cat;
+      document.getElementById('pPrice').value = p.price;
+      document.getElementById('pDesc').value = p.desc;
+      document.getElementById('pUrl').value = (p.img && !p.img.startsWith('data:')) ? p.img : '';
+      uploadedBase64 = (p.img && p.img.startsWith('data:')) ? p.img : '';
+
+      const prev = document.getElementById('imgPreview');
+      if (p.img) { prev.src = p.img; prev.style.display = 'block'; }
+
+      document.getElementById('formTitle').textContent = 'Edit Product';
+      document.getElementById('saveBtn').textContent = 'Update Product';
+      document.getElementById('cancelEditBtn').style.display = 'inline-block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deleteProduct = (id) => {
+      if (!confirm('Is product ko delete karna hai?')) return;
+      products = products.filter(p => p.id !== id);
+      saveStorage();
+      renderList();
+    };
+
+    function resetForm() {
+      document.getElementById('prodForm').reset();
+      document.getElementById('editId').value = '';
+      uploadedBase64 = '';
+      document.getElementById('imgPreview').style.display = 'none';
+      document.getElementById('formTitle').textContent = 'Add New Product';
+      document.getElementById('saveBtn').textContent = 'Save Product';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+    document.getElementById('cancelEditBtn').onclick = resetForm;
+  </script>
+</body>
+</html>
