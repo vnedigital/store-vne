@@ -46,6 +46,8 @@
       flex-wrap: wrap;
     }
     .vne-brand {
+      display: inline-flex;
+      align-items: center;
       color: #fff;
       text-decoration: none;
       font-size: 1.25rem;
@@ -53,6 +55,17 @@
       letter-spacing: 0.8px;
     }
     .vne-brand span { color: #e11d2e; }
+    .brand-logo {
+      display: block;
+      height: 40px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+    }
     .vne-search {
       flex: 1;
       min-width: 200px;
@@ -478,7 +491,9 @@
 
   <header class="vne-header">
     <div class="wrap vne-header-inner">
-      <a class="vne-brand" href="index.html">VNE<span>STORE</span></a>
+      <a class="vne-brand" href="index.html">
+        <img src="./vne-store-logo.jpg?v=2" alt="VNE Store" class="brand-logo" />
+      </a>
       <form class="vne-search" action="index.html" method="get">
         <input type="search" name="q" placeholder="Search GPUs, Laptops, CCTV, POS..." />
         <button type="submit">Search</button>
