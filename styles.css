@@ -111,9 +111,35 @@ body.msi-theme { background: var(--bg); color: var(--txt); }
 .card-badge { font-size: 11px; color: var(--red); font-weight: 700; text-transform: uppercase; }
 .card h3, .card h4 { color: var(--txt); }
 .card p { color: var(--muted); font-size: 13px; }
+.card a,
+.card a:link,
+.card a:visited,
+.card a:hover,
+.card a:active,
+.card h3 a,
+.card h3 a:visited,
+.card h4 a,
+.card h4 a:visited {
+  color: var(--txt);
+  text-decoration: none;
+}
+.card a:hover,
+.card h3 a:hover,
+.card h4 a:hover { color: var(--red); }
 .card-bottom { display: flex; justify-content: space-between; align-items: center; color: var(--txt); }
-.add-btn { background: var(--red); color: #fff; border: 0; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-weight: 700; }
-.add-btn:hover { background: #be1222; }
+.add-btn {
+  background: #0f172a;
+  color: #fff;
+  border: 1px solid #0f172a;
+  padding: 8px 13px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12.5px;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+.add-btn:hover { background: #1e293b; border-color: #1e293b; transform: translateY(-1px); }
+.add-btn:active { transform: translateY(0); }
 
 /* Drawer */
 .drawer { position: fixed; top: 0; right: -360px; width: 340px; max-width: 100%; height: 100vh; background: var(--panel); color: var(--txt); border-left: 1px solid var(--line); z-index: 1400; display: flex; flex-direction: column; transition: right 0.2s; box-shadow: -10px 0 30px rgba(15,23,42,0.12); }
