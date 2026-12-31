@@ -6,127 +6,356 @@
   <title>Product Details | VNE Store</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body.aga-pdp { font-family: system-ui, -apple-system, sans-serif; background: #f5f7fa; color: #1f2937; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body.vne-pdp {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b0d10;
+      color: #f3f4f6;
+    }
     .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
 
-    .aga-topbar { background: #0b3b78; color: #e5eefb; font-size: 12px; }
-    .aga-topbar-inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .aga-topbar a { color: #fff; text-decoration: none; font-weight: 600; }
+    /* Top Promo + Header (VNE Store identity, Aga-inspired structure) */
+    .vne-promo {
+      background: #e11d2e;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .vne-promo-inner {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .vne-promo a { color: #fff; text-decoration: none; }
 
-    .aga-header { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 14px 0; }
-    .aga-header-inner { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .aga-brand { color: #0b3b78; text-decoration: none; font-size: 1.35rem; font-weight: 900; letter-spacing: 0.6px; }
-    .aga-brand span { color: #2563eb; }
-    .aga-search { flex: 1; min-width: 220px; display: flex; border: 1px solid #cbd5e1; border-radius: 4px; overflow: hidden; background: #fff; }
-    .aga-search input { flex: 1; border: 0; padding: 10px 12px; font-size: 14px; color: #111827; outline: none; }
-    .aga-search button { border: 0; background: #0b3b78; color: #fff; padding: 0 16px; font-weight: 700; cursor: pointer; }
-    .aga-header-actions { display: flex; align-items: center; gap: 12px; }
-    .aga-header-actions a { color: #1f2937; text-decoration: none; font-size: 13px; font-weight: 600; }
-    .aga-cart-link { background: #2563eb; color: #fff !important; padding: 8px 14px; border-radius: 4px; }
+    .vne-header {
+      background: #11151d;
+      border-bottom: 1px solid #262c36;
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .vne-header-inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .vne-brand {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+    }
+    .vne-brand span { color: #e11d2e; }
+    .vne-search {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      border: 1px solid #262c36;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #0b0d10;
+    }
+    .vne-search input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .vne-search button {
+      border: 0;
+      background: #e11d2e;
+      color: #fff;
+      padding: 0 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vne-actions { display: flex; align-items: center; gap: 10px; }
+    .vne-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid #262c36;
+      background: #14181f;
+    }
+    .vne-cart-btn {
+      color: #0b0d10;
+      background: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
 
-    .aga-catbar { background: #0f4c97; color: #fff; }
-    .aga-catbar-inner { display: flex; align-items: center; gap: 18px; min-height: 44px; overflow-x: auto; white-space: nowrap; }
-    .aga-catbar a { color: #e5eefb; text-decoration: none; font-size: 13px; font-weight: 600; }
-    .aga-browse { background: #09356b; color: #fff !important; padding: 8px 14px; border-radius: 3px; }
+    .vne-catbar {
+      background: #0e1219;
+      border-bottom: 1px solid #1e2430;
+    }
+    .vne-catbar-inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 42px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .vne-catbar a {
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .vne-catbar a:hover { color: #fff; }
+    .vne-browse {
+      background: #e11d2e;
+      color: #fff !important;
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
 
-    .aga-main { padding: 22px 0 36px; }
-    .aga-crumb-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 12.5px; color: #6b7280; }
-    .aga-back { color: #0b3b78; text-decoration: none; font-weight: 700; }
+    /* Main PDP */
+    .vne-main { padding: 22px 0 38px; }
+    .vne-crumb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: #9ca3af;
+    }
+    .vne-back { color: #f3f4f6; text-decoration: none; font-weight: 700; }
 
-    .aga-pdp-grid { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 26px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 34px; align-items: start; }
-    .aga-gallery { display: grid; grid-template-columns: 78px 1fr; gap: 14px; align-items: start; }
-    .aga-thumbs { display: flex; flex-direction: column; gap: 10px; }
-    .aga-thumb { width: 78px; height: 78px; border: 1px solid #d1d5db; background: #fff; border-radius: 4px; padding: 4px; cursor: pointer; }
-    .aga-thumb.active, .aga-thumb:hover { border-color: #2563eb; }
-    .aga-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .vne-pdp-grid {
+      background: #14181f;
+      border: 1px solid #262c36;
+      border-radius: 10px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 30px;
+      align-items: start;
+    }
 
-    .aga-stage { position: relative; background: #fff; border: 1px solid #eef2f7; border-radius: 6px; height: 390px; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: hidden; }
-    .aga-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
-    .aga-badge { position: absolute; top: 14px; left: 14px; background: #111827; color: #fff; font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 999px; }
+    .vne-gallery {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      min-width: 0;
+    }
+    .vne-thumbs { display: flex; flex-direction: column; gap: 8px; }
+    .vne-thumb {
+      width: 76px;
+      height: 76px;
+      border: 1px solid #262c36;
+      background: #0b0d10;
+      border-radius: 6px;
+      padding: 4px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .vne-thumb.active, .vne-thumb:hover { border-color: #e11d2e; }
+    .vne-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
-    .aga-info h1 { font-size: clamp(22px, 2.5vw, 30px); color: #111827; font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
-    .aga-short { color: #4b5563; font-size: 14px; line-height: 1.65; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid #e5e7eb; }
-    .aga-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
-    .aga-old-price { color: #9ca3af; text-decoration: line-through; font-size: 17px; }
-    .aga-price { color: #111827; font-size: 26px; font-weight: 800; }
+    /* Strictly clamped stage so images can never blow up */
+    .vne-stage {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      height: 380px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(225, 29, 46, 0.14), transparent 60%),
+        #0b0d10;
+      border: 1px solid #262c36;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .vne-stage img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+    }
+    .vne-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #e11d2e;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 4px;
+      z-index: 2;
+    }
 
-    .aga-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
-    .aga-qty { display: inline-flex; border: 1px solid #cbd5e1; border-radius: 4px; overflow: hidden; background: #fff; }
-    .aga-qty button { width: 36px; height: 42px; border: 0; background: #f9fafb; color: #111827; font-size: 17px; cursor: pointer; }
-    .aga-qty input { width: 46px; height: 42px; border: 0; border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb; text-align: center; font-weight: 700; color: #111827; background: #fff; }
-    .aga-btn-blue { height: 42px; padding: 0 20px; border: 0; border-radius: 4px; background: #2563eb; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .aga-btn-dark { height: 42px; padding: 0 18px; border: 0; border-radius: 4px; background: #1f2937; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .vne-info { min-width: 0; }
+    .vne-info h1 {
+      font-size: clamp(22px, 2.5vw, 30px);
+      color: #fff;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .vne-short {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.65;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #262c36;
+    }
+    .vne-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+    .vne-old-price { color: #6b7280; text-decoration: line-through; font-size: 16px; }
+    .vne-price { color: #fff; font-size: 26px; font-weight: 900; }
 
-    .aga-meta-line { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: #6b7280; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #e5e7eb; }
-    .aga-trust small { display: block; color: #374151; font-weight: 700; margin-bottom: 8px; }
-    .aga-pay-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .aga-pay-row span { background: #f3f4f6; border: 1px solid #e5e7eb; color: #111827; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 4px; }
+    .vne-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .vne-qty {
+      display: inline-flex;
+      border: 1px solid #2d3545;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #0b0d10;
+    }
+    .vne-qty button {
+      width: 36px; height: 42px; border: 0; background: #14181f; color: #fff; font-size: 17px; cursor: pointer;
+    }
+    .vne-qty input {
+      width: 48px; height: 42px; border: 0; border-left: 1px solid #262c36; border-right: 1px solid #262c36;
+      text-align: center; font-weight: 700; color: #fff; background: #0b0d10;
+    }
+    .vne-btn-red {
+      height: 42px; padding: 0 20px; border: 0; border-radius: 6px;
+      background: #e11d2e; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .vne-btn-wa {
+      height: 42px; padding: 0 18px; border: 0; border-radius: 6px;
+      background: #16a34a; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
 
-    .aga-section { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 22px 24px; margin-top: 18px; }
-    .aga-section h2 { font-size: 18px; color: #111827; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #eef2f7; }
-    .aga-bullets { padding-left: 20px; color: #374151; line-height: 1.85; font-size: 14px; }
-    .aga-info-table { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); border-top: 1px solid #e5e7eb; border-left: 1px solid #e5e7eb; }
-    .aga-info-cell { border-right: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; padding: 12px 14px; background: #fff; }
-    .aga-info-cell span { display: block; font-size: 11px; text-transform: uppercase; color: #6b7280; margin-bottom: 4px; }
-    .aga-info-cell strong { color: #111827; font-size: 13.5px; }
+    .vne-meta-line {
+      display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: #9ca3af;
+      padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #262c36;
+    }
+    .vne-meta-line strong { color: #e5e7eb; }
+    .vne-trust small { display: block; color: #cbd5e1; font-weight: 700; margin-bottom: 8px; }
+    .vne-pay-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .vne-pay-row span {
+      background: #0b0d10; border: 1px solid #262c36; color: #e5e7eb;
+      font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 5px;
+    }
 
-    .aga-related-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-    .aga-rel-card { position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #111827; }
-    .aga-rel-badge { position: absolute; top: 8px; left: 8px; background: #111827; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 999px; }
-    .aga-rel-card img { width: 100%; height: 125px; object-fit: contain; margin-bottom: 4px; }
-    .aga-rel-card small { color: #6b7280; font-size: 11px; }
-    .aga-rel-card h3 { font-size: 13px; line-height: 1.35; color: #111827; }
-    .aga-rel-card strong { margin-top: auto; font-size: 14px; color: #0b3b78; }
+    .vne-section {
+      background: #14181f;
+      border: 1px solid #262c36;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-top: 18px;
+    }
+    .vne-section h2 {
+      font-size: 14px; text-transform: uppercase; letter-spacing: 0.8px; color: #fff;
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #262c36;
+    }
+    .vne-bullets { padding-left: 20px; color: #cbd5e1; line-height: 1.85; font-size: 14px; }
 
-    .aga-perks { background: #0d3a73; color: #fff; padding: 26px 0; }
-    .aga-perks-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-    .aga-perk strong { display: block; font-size: 14px; margin-bottom: 3px; }
-    .aga-perk span { font-size: 12.5px; color: #dbeafe; }
+    .vne-info-table {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;
+    }
+    .vne-info-cell {
+      background: #0b0d10; border: 1px solid #262c36; border-radius: 6px; padding: 12px 14px;
+    }
+    .vne-info-cell span { display: block; font-size: 11px; text-transform: uppercase; color: #9ca3af; margin-bottom: 4px; }
+    .vne-info-cell strong { color: #fff; font-size: 13.5px; }
 
-    .aga-footer { background: #08274f; color: #cbd5e1; padding: 34px 0 18px; }
-    .aga-footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px; }
-    .aga-footer h4 { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
-    .aga-footer a, .aga-footer span { display: block; color: #cbd5e1; text-decoration: none; font-size: 13px; margin-bottom: 6px; }
-    .aga-footer-bottom { margin-top: 24px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.14); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #93c5fd; }
+    .vne-related-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .vne-rel-card {
+      position: relative; background: #0b0d10; border: 1px solid #262c36; border-radius: 8px;
+      padding: 12px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #f3f4f6;
+    }
+    .vne-rel-card:hover { border-color: #e11d2e; }
+    .vne-rel-badge {
+      position: absolute; top: 8px; left: 8px; background: #e11d2e; color: #fff;
+      font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 4px;
+    }
+    .vne-rel-card img { width: 100%; height: 120px; object-fit: contain; background: #14181f; border-radius: 6px; padding: 6px; display: block; }
+    .vne-rel-card small { color: #9ca3af; font-size: 11px; }
+    .vne-rel-card h3 { font-size: 13px; line-height: 1.35; color: #fff; }
+    .vne-rel-card strong { margin-top: auto; font-size: 14px; color: #fff; }
+
+    .vne-perks { background: #11151d; border-top: 1px solid #262c36; padding: 24px 0; }
+    .vne-perks-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .vne-perk { background: #14181f; border: 1px solid #262c36; border-radius: 8px; padding: 14px; }
+    .vne-perk strong { display: block; font-size: 13.5px; color: #fff; margin-bottom: 3px; }
+    .vne-perk span { font-size: 12px; color: #9ca3af; }
+
+    .vne-footer { background: #080a0e; border-top: 1px solid #1e2430; color: #9ca3af; padding: 32px 0 18px; }
+    .vne-footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px; }
+    .vne-footer h4 { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
+    .vne-footer a, .vne-footer span { display: block; color: #9ca3af; text-decoration: none; font-size: 13px; margin-bottom: 6px; }
+    .vne-footer a:hover { color: #fff; }
+    .vne-footer-bottom {
+      margin-top: 22px; padding-top: 14px; border-top: 1px solid #1e2430;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px;
+    }
 
     @media (max-width: 1024px) {
-      .aga-pdp-grid { grid-template-columns: 1fr; }
-      .aga-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .aga-perks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vne-pdp-grid { grid-template-columns: 1fr; }
+      .vne-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vne-perks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
-      .aga-gallery { grid-template-columns: 1fr; }
-      .aga-thumbs { flex-direction: row; order: 2; }
-      .aga-thumb { width: 64px; height: 64px; }
-      .aga-related-grid, .aga-perks-grid { grid-template-columns: 1fr; }
+      .vne-gallery { grid-template-columns: 1fr; }
+      .vne-thumbs { flex-direction: row; order: 2; }
+      .vne-thumb { width: 64px; height: 64px; }
+      .vne-stage { height: 280px; }
+      .vne-related-grid, .vne-perks-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body class="aga-pdp">
-  <div class="aga-topbar">
-    <div class="wrap aga-topbar-inner">
+<body class="vne-pdp">
+  <div class="vne-promo">
+    <div class="wrap vne-promo-inner">
       <span>Karachi &amp; Pakistan Delivery • WhatsApp Orders in PKR</span>
       <a href="index.html">VNE Store Home</a>
     </div>
   </div>
 
-  <header class="aga-header">
-    <div class="wrap aga-header-inner">
-      <a class="aga-brand" href="index.html">VNE<span>STORE</span></a>
-      <form class="aga-search" action="index.html" method="get">
-        <input type="search" name="q" placeholder="Search for products..." />
+  <header class="vne-header">
+    <div class="wrap vne-header-inner">
+      <a class="vne-brand" href="index.html">VNE<span>STORE</span></a>
+      <form class="vne-search" action="index.html" method="get">
+        <input type="search" name="q" placeholder="Search GPUs, Laptops, CCTV, POS..." />
         <button type="submit">Search</button>
       </form>
-      <div class="aga-header-actions">
-        <a href="admin.html">Admin</a>
-        <a class="aga-cart-link" href="index.html">Store Cart</a>
+      <div class="vne-actions">
+        <a class="vne-link" href="admin.html">Admin</a>
+        <a class="vne-cart-btn" href="index.html">Store Cart</a>
       </div>
     </div>
   </header>
 
-  <nav class="aga-catbar">
-    <div class="wrap aga-catbar-inner">
-      <a class="aga-browse" href="index.html#explore">Browse Categories</a>
+  <nav class="vne-catbar">
+    <div class="wrap vne-catbar-inner">
+      <a class="vne-browse" href="index.html#explore">Browse Categories</a>
       <a href="index.html#products">Networking</a>
       <a href="index.html#products">Laptops &amp; PCs</a>
       <a href="index.html#products">GPUs &amp; PCs</a>
@@ -136,84 +365,84 @@
     </div>
   </nav>
 
-  <main class="wrap aga-main">
-    <div class="aga-crumb-row">
-      <div id="pdpBreadcrumb" class="aga-crumb">Home / Store</div>
-      <a href="index.html" class="aga-back">&larr; Back to Store</a>
+  <main class="wrap vne-main">
+    <div class="vne-crumb-row">
+      <div id="pdpBreadcrumb">Home / Store</div>
+      <a href="index.html" class="vne-back">&larr; Back to Store</a>
     </div>
 
-    <div class="aga-pdp-grid">
-      <div class="aga-gallery">
-        <div id="pdpThumbs" class="aga-thumbs"></div>
-        <div class="aga-stage">
-          <span id="pdpBadge" class="aga-badge" style="display:none;"></span>
+    <div class="vne-pdp-grid">
+      <div class="vne-gallery">
+        <div id="pdpThumbs" class="vne-thumbs"></div>
+        <div class="vne-stage">
+          <span id="pdpBadge" class="vne-badge" style="display:none;"></span>
           <img id="pdpMainImg" src="" alt="" />
         </div>
       </div>
 
-      <div class="aga-info">
+      <div class="vne-info">
         <h1 id="pdpTitle">Loading...</h1>
-        <p id="pdpShortDesc" class="aga-short"></p>
+        <p id="pdpShortDesc" class="vne-short"></p>
 
-        <div class="aga-price-row">
-          <span id="pdpOldPrice" class="aga-old-price" style="display:none;"></span>
-          <strong id="pdpPrice" class="aga-price"></strong>
+        <div class="vne-price-row">
+          <span id="pdpOldPrice" class="vne-old-price" style="display:none;"></span>
+          <strong id="pdpPrice" class="vne-price"></strong>
         </div>
 
-        <div class="aga-actions">
-          <div class="aga-qty">
+        <div class="vne-actions">
+          <div class="vne-qty">
             <button type="button" id="qtyMinus">&minus;</button>
             <input type="number" id="qtyInput" value="1" min="1" />
             <button type="button" id="qtyPlus">+</button>
           </div>
-          <button type="button" id="addCartBtn" class="aga-btn-blue">ADD TO CART</button>
-          <button type="button" id="waBuyBtn" class="aga-btn-dark">BUY NOW (WHATSAPP)</button>
+          <button type="button" id="addCartBtn" class="vne-btn-red">ADD TO CART</button>
+          <button type="button" id="waBuyBtn" class="vne-btn-wa">ORDER ON WHATSAPP</button>
         </div>
 
-        <div class="aga-meta-line">
+        <div class="vne-meta-line">
           <span>SKU: <strong id="pdpSku">-</strong></span>
           <span>Availability: <strong id="pdpStock">In Stock</strong></span>
         </div>
 
-        <div class="aga-trust">
-          <small>Guaranteed Safe Checkout</small>
-          <div class="aga-pay-row">
+        <div class="vne-trust">
+          <small>Guaranteed Safe Checkout • Karachi &amp; Nationwide Dispatch</small>
+          <div class="vne-pay-row">
             <span>EasyPaisa</span>
             <span>JazzCash</span>
             <span>COD</span>
-            <span>VISA / MasterCard</span>
+            <span>Bank / Card</span>
           </div>
         </div>
       </div>
     </div>
 
-    <section class="aga-section">
+    <section class="vne-section">
       <h2>Features &amp; Compatibility</h2>
-      <ul id="pdpFeatures" class="aga-bullets"></ul>
+      <ul id="pdpFeatures" class="vne-bullets"></ul>
     </section>
 
-    <section class="aga-section">
+    <section class="vne-section">
       <h2>Additional Information</h2>
-      <div id="pdpAdditionalInfo" class="aga-info-table"></div>
+      <div id="pdpAdditionalInfo" class="vne-info-table"></div>
     </section>
 
-    <section class="aga-section">
+    <section class="vne-section">
       <h2>Related Products</h2>
-      <div id="pdpRelatedGrid" class="aga-related-grid"></div>
+      <div id="pdpRelatedGrid" class="vne-related-grid"></div>
     </section>
   </main>
 
-  <section class="aga-perks">
-    <div class="wrap aga-perks-grid">
-      <div class="aga-perk"><strong>Free Shipping</strong><span>Orders over PKR 5,000</span></div>
-      <div class="aga-perk"><strong>24/7 Support</strong><span>WhatsApp &amp; IT Desk</span></div>
-      <div class="aga-perk"><strong>Online Payment</strong><span>EasyPaisa, JazzCash &amp; Bank</span></div>
-      <div class="aga-perk"><strong>Fast Delivery</strong><span>Karachi &amp; Nationwide</span></div>
+  <section class="vne-perks">
+    <div class="wrap vne-perks-grid">
+      <div class="vne-perk"><strong>Free Shipping</strong><span>Orders over PKR 5,000</span></div>
+      <div class="vne-perk"><strong>24/7 Support</strong><span>WhatsApp &amp; IT Desk</span></div>
+      <div class="vne-perk"><strong>Online Payment</strong><span>EasyPaisa, JazzCash &amp; Bank</span></div>
+      <div class="vne-perk"><strong>Fast Delivery</strong><span>Karachi &amp; Nationwide</span></div>
     </div>
   </section>
 
-  <footer class="aga-footer">
-    <div class="wrap aga-footer-grid">
+  <footer class="vne-footer">
+    <div class="wrap vne-footer-grid">
       <div>
         <h4>Products</h4>
         <a href="index.html#products">Networking</a>
@@ -233,7 +462,7 @@
         <span>WhatsApp Orders in PKR</span>
       </div>
     </div>
-    <div class="wrap aga-footer-bottom">
+    <div class="wrap vne-footer-bottom">
       <span>VNE Store • Hardware, Networking &amp; POS</span>
       <span>Payment: EasyPaisa • JazzCash • COD • Bank</span>
     </div>
