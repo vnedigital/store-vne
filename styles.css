@@ -521,7 +521,7 @@ body.msi-theme { background: var(--bg); color: var(--txt); }
 }
 .vne-perks-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 .vne-perk {
@@ -664,7 +664,7 @@ body.msi-theme { background: var(--bg); color: var(--txt); }
 @media (max-width: 1024px) {
   .pdp-grid { grid-template-columns: 1fr; }
   .pdp-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vne-perks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vne-perks-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .vne-footer-grid { grid-template-columns: repeat(2, minmax(180px, 1fr)); }
   .vne-footer-meta { grid-template-columns: 1fr; }
 }
