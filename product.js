@@ -1,13 +1,6 @@
 const WHATSAPP_NUMBER = "923000000000"; // Apna WhatsApp number daalein
 const fallbackImg = "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80";
 
-const demoRelated = [
-  { id: "demo-1", name: "24-Port Gigabit PoE Switch", cat: "Networking", price: 18500, oldPrice: 22000, img: fallbackImg },
-  { id: "demo-2", name: "Tiandy 8MP IP Turret Camera", cat: "CCTV", price: 11200, oldPrice: 13500, img: fallbackImg },
-  { id: "demo-3", name: "Thermal POS Receipt Printer", cat: "POS & Software", price: 14800, oldPrice: 16500, img: fallbackImg },
-  { id: "demo-4", name: "RTX 4060 8GB GDDR6", cat: "GPUs & PCs", price: 96000, oldPrice: 108000, img: fallbackImg }
-];
-
 function safeLoadProducts() {
   try {
     const raw = localStorage.getItem("vne_products");
@@ -133,35 +126,44 @@ if (!p) {
     .map(r => `<div class="vne-info-cell"><span>${escapeHtml(r.label)}</span><strong>${escapeHtml(r.value)}</strong></div>`)
     .join("");
 
-  const sameCat = products.filter(
-    x => x && String(x.id) !== String(p.id) && String(x.cat || "").toLowerCase() === String(p.cat || "").toLowerCase()
-  );
-  const others = products.filter(
-    x => x && String(x.id) !== String(p.id) && String(x.cat || "").toLowerCase() !== String(p.cat || "").toLowerCase()
-  );
-  const related = [...sameCat, ...others, ...demoRelated].slice(0, 5);
+  // Manual Related Products (Admin relatedIds or URL ?rel=id1,id2)
+  const urlRelIds = (params.get("rel") || "")
+    .split(",")
+    .map(s => s.trim())
+    .filter(Boolean);
+  const manualIds = urlRelIds.length
+    ? urlRelIds
+    : Array.isArray(p.relatedIds)
+      ? p.relatedIds.map(String)
+      : [];
 
-  document.getElementById("pdpRelatedGrid").innerHTML = related
-    .map(r => {
-      const relImg = isSafeImgSrc(r.img) ? r.img.trim() : fallbackImg;
-      const pct =
-        r.oldPrice && Number(r.oldPrice) > Number(r.price)
-          ? Math.round(((r.oldPrice - r.price) / r.oldPrice) * 100)
-          : 0;
-      const href = String(r.id).startsWith("demo-")
-        ? "index.html#products"
-        : `product.html?id=${encodeURIComponent(r.id)}`;
-      return `
-        <a class="vne-rel-card" href="${escapeHtml(href)}">
-          ${pct ? `<span class="vne-rel-badge">-${pct}%</span>` : ""}
-          <img src="${escapeHtml(relImg)}" alt="${escapeHtml(r.name)}" loading="lazy" />
-          <small>${escapeHtml(r.cat || "Hardware")}</small>
-          <h3>${escapeHtml(r.name)}</h3>
-          <strong>PKR ${Number(r.price || 0).toLocaleString()}</strong>
-        </a>
-      `;
-    })
-    .join("");
+  const related = manualIds
+    .filter(id => String(id) !== String(p.id))
+    .map(id => products.find(x => x && String(x.id) === String(id)))
+    .filter(Boolean)
+    .slice(0, 5);
+
+  const relGrid = document.getElementById("pdpRelatedGrid");
+  relGrid.innerHTML = related.length
+    ? related
+        .map(r => {
+          const relImg = isSafeImgSrc(r.img) ? r.img.trim() : fallbackImg;
+          const pct =
+            r.oldPrice && Number(r.oldPrice) > Number(r.price)
+              ? Math.round(((r.oldPrice - r.price) / r.oldPrice) * 100)
+              : 0;
+          return `
+            <a class="vne-rel-card" href="product.html?id=${encodeURIComponent(r.id)}">
+              ${pct ? `<span class="vne-rel-badge">-${pct}%</span>` : ""}
+              <img src="${escapeHtml(relImg)}" alt="${escapeHtml(r.name)}" loading="lazy" />
+              <small>${escapeHtml(r.cat || "Hardware")}</small>
+              <h3>${escapeHtml(r.name)}</h3>
+              <strong>PKR ${Number(r.price || 0).toLocaleString()}</strong>
+            </a>
+          `;
+        })
+        .join("")
+    : '<p style="color:#9ca3af;font-size:13px;grid-column:1/-1;">Is product ke liye Admin Panel &rarr; Edit mein ja kar Related Products select karein.</p>';
 
   const qtyInput = document.getElementById("qtyInput");
   document.getElementById("qtyMinus").onclick = () => {
