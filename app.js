@@ -1,5 +1,6 @@
 const ADMIN_PASS = "vneadmin2027";
 const WHATSAPP_NUMBER = "923000000000"; // Apna WhatsApp number daalein
+const PRODUCT_PAGE_URL = "product.html";
 
 const defaultCats = ["Networking", "Laptops & PCs", "GPUs & PCs", "CCTV", "POS & Software", "Accessories"];
 const defaultProducts = [];
@@ -57,6 +58,12 @@ const cartDrawer = document.getElementById("cartDrawer");
 const overlay = document.getElementById("overlay");
 const pdpModal = document.getElementById("productModal");
 
+function goToProductPage(id) {
+  if (id === undefined || id === null || id === "") return;
+  const url = `${PRODUCT_PAGE_URL}?id=${encodeURIComponent(id)}`;
+  window.location.href = url;
+}
+
 // 1. Auto-render Categories in EXPLORE PRODUCTS
 function renderCategoryButtons() {
   const catBox = document.getElementById("categoryButtons");
@@ -106,13 +113,14 @@ function renderProducts() {
     filtered
       .map(p => {
         const imgSrc = isSafeImgSrc(p.img) ? p.img.trim() : fallbackImg;
+        const productUrl = `${PRODUCT_PAGE_URL}?id=${encodeURIComponent(p.id)}`;
         return `
           <article class="card" data-id="${escapeHtml(p.id)}">
-            <div class="card-img-wrap">
+            <a class="card-img-wrap" href="${escapeHtml(productUrl)}">
               <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}" loading="lazy" />
-            </div>
+            </a>
             <span class="card-badge">${escapeHtml(p.cat || "")}</span>
-            <h3>${escapeHtml(p.name)}</h3>
+            <h3><a href="${escapeHtml(productUrl)}">${escapeHtml(p.name)}</a></h3>
             <p>${escapeHtml(p.desc || "")}</p>
             <div class="card-bottom">
               <strong>PKR ${Number(p.price || 0).toLocaleString()}</strong>
@@ -124,7 +132,7 @@ function renderProducts() {
       .join("") || '<p style="color:#94a3b8;padding:20px;">Is category mein abhi koi product nahi hai.</p>';
 }
 
-// 3. Product Detail Modal (PDP)
+// 3. Product Detail Modal (PDP) - fallback helper if needed
 function openProductModal(id) {
   const p = products.find(item => item && Number(item.id) === Number(id));
   if (!p || !pdpModal) return;
@@ -192,7 +200,6 @@ function openProductModal(id) {
     .map(line => `<li>${escapeHtml(line)}</li>`)
     .join("");
 
-  // Additional Information
   const addInfoEl = document.getElementById("pdpAdditionalInfo");
   if (addInfoEl) {
     const infoRows = [
@@ -208,7 +215,6 @@ function openProductModal(id) {
       .join("");
   }
 
-  // Related Products
   const relGrid = document.getElementById("pdpRelatedGrid");
   if (relGrid) {
     const sameCat = products.filter(
@@ -256,28 +262,30 @@ productGrid?.addEventListener("click", e => {
   const addBtn = e.target.closest(".add-btn");
   const card = e.target.closest(".card[data-id]");
   if (!card) return;
-  const id = Number(card.dataset.id);
+  const id = card.dataset.id;
   if (addBtn) {
+    e.preventDefault();
     e.stopPropagation();
-    addToCart(id, 1);
+    addToCart(Number(id), 1);
     return;
   }
-  openProductModal(id);
+  e.preventDefault();
+  goToProductPage(id);
 });
 
 pdpModal?.addEventListener("click", e => {
   const addBtn = e.target.closest(".rel-add-btn");
   const card = e.target.closest(".rel-card[data-rel-id]");
   if (!card) return;
-  const id = Number(card.dataset.relId);
+  const id = card.dataset.relId;
   if (addBtn) {
     e.stopPropagation();
-    addToCart(id, 1);
+    addToCart(Number(id), 1);
     cartDrawer?.classList.add("open");
     overlay?.classList.add("show");
     return;
   }
-  openProductModal(id);
+  goToProductPage(id);
 });
 
 document.getElementById("closePdp")?.addEventListener("click", closeProductModal);
