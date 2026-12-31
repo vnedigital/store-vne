@@ -234,3 +234,206 @@ function openProductModal(id) {
             `;
           })
           .join("")
+      : '<p style="color:#94a3b8;font-size:13px;">Aur products admin panel se add karein.</p>';
+  }
+
+  pdpModal.classList.add("open");
+  pdpModal.setAttribute("aria-hidden", "false");
+  pdpModal.querySelector(".pdp-box")?.scrollTo({ top: 0, behavior: "smooth" });
+  if (overlay) overlay.classList.add("show");
+}
+
+function closeProductModal() {
+  if (!pdpModal) return;
+  pdpModal.classList.remove("open");
+  pdpModal.setAttribute("aria-hidden", "true");
+  if (overlay && (!cartDrawer || !cartDrawer.classList.contains("open"))) {
+    overlay.classList.remove("show");
+  }
+}
+
+productGrid?.addEventListener("click", e => {
+  const addBtn = e.target.closest(".add-btn");
+  const card = e.target.closest(".card[data-id]");
+  if (!card) return;
+  const id = Number(card.dataset.id);
+  if (addBtn) {
+    e.stopPropagation();
+    addToCart(id, 1);
+    return;
+  }
+  openProductModal(id);
+});
+
+pdpModal?.addEventListener("click", e => {
+  const addBtn = e.target.closest(".rel-add-btn");
+  const card = e.target.closest(".rel-card[data-rel-id]");
+  if (!card) return;
+  const id = Number(card.dataset.relId);
+  if (addBtn) {
+    e.stopPropagation();
+    addToCart(id, 1);
+    cartDrawer?.classList.add("open");
+    overlay?.classList.add("show");
+    return;
+  }
+  openProductModal(id);
+});
+
+document.getElementById("closePdp")?.addEventListener("click", closeProductModal);
+document.getElementById("pdpQtyMinus")?.addEventListener("click", () => {
+  const input = document.getElementById("pdpQty");
+  input.value = Math.max(1, Number(input.value || 1) - 1);
+});
+document.getElementById("pdpQtyPlus")?.addEventListener("click", () => {
+  const input = document.getElementById("pdpQty");
+  input.value = Number(input.value || 1) + 1;
+});
+document.getElementById("pdpAddCart")?.addEventListener("click", () => {
+  if (!activePdpProduct) return;
+  const qty = Math.max(1, Number(document.getElementById("pdpQty").value || 1));
+  addToCart(activePdpProduct.id, qty);
+  closeProductModal();
+  cartDrawer?.classList.add("open");
+  overlay?.classList.add("show");
+});
+document.getElementById("pdpBuyNow")?.addEventListener("click", () => {
+  if (!activePdpProduct) return;
+  const qty = Math.max(1, Number(document.getElementById("pdpQty").value || 1));
+  addToCart(activePdpProduct.id, qty);
+  closeProductModal();
+  document.getElementById("whatsappOrderBtn")?.click();
+});
+
+// 4. Cart Logic
+window.addToCart = (id, qty = 1) => {
+  const item = products.find(p => p && Number(p.id) === Number(id));
+  if (!item) return;
+  const existing = cart.find(c => Number(c.id) === Number(id));
+  if (existing) existing.qty += qty;
+  else cart.push({ ...item, qty });
+  updateCartUI();
+};
+
+function updateCartUI() {
+  if (cartCount) cartCount.textContent = cart.reduce((s, i) => s + i.qty, 0);
+  if (cartTotal) {
+    cartTotal.textContent = "PKR " + cart.reduce((s, i) => s + Number(i.price || 0) * i.qty, 0).toLocaleString();
+  }
+  if (cartItems) {
+    cartItems.innerHTML =
+      cart
+        .map(
+          i => `
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;">
+              <div><strong>${escapeHtml(i.name)}</strong><br><small>x${i.qty} • PKR ${Number(i.price || 0).toLocaleString()}</small></div>
+              <button type="button" onclick="removeFromCart(${escapeHtml(i.id)})" style="background:none;border:none;color:#ef4444;cursor:pointer;">&times;</button>
+            </div>
+          `
+        )
+        .join("") || '<p style="color:#94a3b8;font-size:13px;">Cart is empty.</p>';
+  }
+}
+
+window.removeFromCart = id => {
+  cart = cart.filter(c => Number(c.id) !== Number(id));
+  updateCartUI();
+};
+
+if (searchInput) searchInput.addEventListener("input", renderProducts);
+
+const cartBtn = document.getElementById("cartBtn");
+const closeCart = document.getElementById("closeCart");
+if (cartBtn) {
+  cartBtn.onclick = () => {
+    cartDrawer.classList.add("open");
+    overlay.classList.add("show");
+  };
+}
+if (closeCart) {
+  closeCart.onclick = () => {
+    cartDrawer.classList.remove("open");
+    overlay.classList.remove("show");
+  };
+}
+if (overlay) {
+  overlay.onclick = () => {
+    if (cartDrawer) cartDrawer.classList.remove("open");
+    closeProductModal();
+    overlay.classList.remove("show");
+  };
+}
+
+const waBtn = document.getElementById("whatsappOrderBtn");
+if (waBtn) {
+  waBtn.onclick = () => {
+    if (!cart.length) return alert("Cart is empty!");
+    const name = document.getElementById("customerName").value || "Customer";
+    const addr = document.getElementById("customerAddress").value || "Pakistan";
+    const list = cart
+      .map(i => `- ${i.name} (x${i.qty}) = PKR ${(Number(i.price || 0) * i.qty).toLocaleString()}`)
+      .join("%0A");
+    const total = cartTotal.textContent;
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=Order from ${encodeURIComponent(name)}%0AAddress: ${encodeURIComponent(addr)}%0A%0A${list}%0A%0ATotal: ${encodeURIComponent(total)}`,
+      "_blank"
+    );
+  };
+}
+
+// 5. Hero Slider
+let slideIdx = 0;
+const track = document.getElementById("slidesTrack");
+const bars = document.getElementById("slideBars");
+if (track && bars) {
+  const slides = track.children;
+  bars.innerHTML = "";
+  for (let i = 0; i < slides.length; i++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "slide-bar";
+    b.onclick = () => goSlide(i);
+    bars.appendChild(b);
+  }
+  function goSlide(i) {
+    slideIdx = (i + slides.length) % slides.length;
+    track.style.transform = `translateX(-${slideIdx * 100}%)`;
+    [...bars.children].forEach((b, idx) => b.classList.toggle("active", idx === slideIdx));
+  }
+  const prev = document.getElementById("prevSlide");
+  const next = document.getElementById("nextSlide");
+  if (prev) prev.onclick = () => goSlide(slideIdx - 1);
+  if (next) next.onclick = () => goSlide(slideIdx + 1);
+  goSlide(0);
+}
+
+// 6. Sync & Init
+function initStorefront() {
+  products = safeLoadJSON("vne_products", defaultProducts);
+  savedCats = safeLoadJSON("vne_categories", defaultCats);
+  const dynamicCats = products.map(p => p && p.cat).filter(Boolean);
+  allCats.length = 0;
+  allCats.push(...new Set([...savedCats, ...dynamicCats]));
+
+  renderCategoryButtons();
+  renderProducts();
+  updateCartUI();
+}
+
+window.addEventListener("storage", e => {
+  if (e.key === "vne_products" || e.key === "vne_categories") {
+    initStorefront();
+  }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    initStorefront();
+  }
+});
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initStorefront);
+} else {
+  initStorefront();
+}
