@@ -10,12 +10,12 @@
     html, body { max-width: 100%; overflow-x: hidden; }
     body.vne-pdp {
       font-family: system-ui, -apple-system, sans-serif;
-      background: #0b0d10;
-      color: #f3f4f6;
+      background: #f6f7f9;
+      color: #0f172a;
     }
     .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
 
-    /* Top Promo + Header (VNE Store identity, Aga-inspired structure) */
+    /* Top Promo + Header */
     .vne-promo {
       background: #e11d2e;
       color: #fff;
@@ -32,8 +32,9 @@
     .vne-promo a { color: #fff; text-decoration: none; }
 
     .vne-header {
-      background: #11151d;
-      border-bottom: 1px solid #262c36;
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
       padding: 8px 0;
       position: sticky;
       top: 0;
@@ -49,7 +50,7 @@
     .vne-brand {
       display: inline-flex;
       align-items: center;
-      color: #fff;
+      color: #0f172a;
       text-decoration: none;
       font-size: 1.25rem;
       font-weight: 900;
@@ -65,10 +66,10 @@
       background: #ffffff;
       padding: 6px 14px;
       border-radius: 8px;
-      border: 1px solid #d1d5db;
+      border: 1px solid #e2e8f0;
     }
     .brand-fallback {
-      color: #fff;
+      color: #0f172a;
       font-weight: 900;
       letter-spacing: 0.8px;
       font-size: 1.25rem;
@@ -78,16 +79,16 @@
       flex: 1;
       min-width: 200px;
       display: flex;
-      border: 1px solid #262c36;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
       overflow: hidden;
-      background: #0b0d10;
+      background: #f8fafc;
     }
     .vne-search input {
       flex: 1;
       border: 0;
       background: transparent;
-      color: #fff;
+      color: #0f172a;
       padding: 9px 12px;
       font-size: 13.5px;
       outline: none;
@@ -102,28 +103,30 @@
     }
     .vne-actions { display: flex; align-items: center; gap: 10px; }
     .vne-link {
-      color: #cbd5e1;
+      color: #334155;
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
       padding: 7px 10px;
       border-radius: 6px;
-      border: 1px solid #262c36;
-      background: #14181f;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
     }
+    .vne-link:hover { border-color: #e11d2e; color: #e11d2e; }
     .vne-cart-btn {
-      color: #0b0d10;
-      background: #fff;
+      color: #fff;
+      background: #0f172a;
       text-decoration: none;
       font-size: 13px;
       font-weight: 800;
       padding: 8px 14px;
       border-radius: 6px;
     }
+    .vne-cart-btn:hover { background: #1e293b; }
 
     .vne-catbar {
-      background: #0e1219;
-      border-bottom: 1px solid #1e2430;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
     }
     .vne-catbar-inner {
       display: flex;
@@ -134,12 +137,12 @@
       white-space: nowrap;
     }
     .vne-catbar a {
-      color: #9ca3af;
+      color: #475569;
       text-decoration: none;
       font-size: 12.5px;
       font-weight: 600;
     }
-    .vne-catbar a:hover { color: #fff; }
+    .vne-catbar a:hover { color: #e11d2e; }
     .vne-browse {
       background: #e11d2e;
       color: #fff !important;
@@ -156,19 +159,21 @@
       gap: 12px;
       margin-bottom: 16px;
       font-size: 12.5px;
-      color: #9ca3af;
+      color: #475569;
     }
-    .vne-back { color: #f3f4f6; text-decoration: none; font-weight: 700; }
+    .vne-back { color: #0f172a; text-decoration: none; font-weight: 700; }
+    .vne-back:hover { color: #e11d2e; }
 
     .vne-pdp-grid {
-      background: #14181f;
-      border: 1px solid #262c36;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 24px;
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       gap: 30px;
       align-items: start;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
 
     .vne-gallery {
@@ -182,8 +187,8 @@
     .vne-thumb {
       width: 76px;
       height: 76px;
-      border: 1px solid #262c36;
-      background: #0b0d10;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
       border-radius: 6px;
       padding: 4px;
       cursor: pointer;
@@ -192,16 +197,13 @@
     .vne-thumb.active, .vne-thumb:hover { border-color: #e11d2e; }
     .vne-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
-    /* Strictly clamped stage so images can never blow up */
     .vne-stage {
       position: relative;
       width: 100%;
       max-width: 100%;
       height: 380px;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(225, 29, 46, 0.14), transparent 60%),
-        #0b0d10;
-      border: 1px solid #262c36;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 8px;
       display: flex;
       align-items: center;
@@ -233,101 +235,105 @@
     .vne-info { min-width: 0; }
     .vne-info h1 {
       font-size: clamp(22px, 2.5vw, 30px);
-      color: #fff;
+      color: #0f172a;
       font-weight: 900;
       line-height: 1.2;
       margin-bottom: 10px;
     }
     .vne-short {
-      color: #cbd5e1;
+      color: #475569;
       font-size: 14px;
       line-height: 1.65;
       padding-bottom: 14px;
       margin-bottom: 16px;
-      border-bottom: 1px solid #262c36;
+      border-bottom: 1px solid #e2e8f0;
     }
     .vne-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
-    .vne-old-price { color: #6b7280; text-decoration: line-through; font-size: 16px; }
-    .vne-price { color: #fff; font-size: 26px; font-weight: 900; }
+    .vne-old-price { color: #94a3b8; text-decoration: line-through; font-size: 16px; }
+    .vne-price { color: #0f172a; font-size: 26px; font-weight: 900; }
 
     .vne-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
     .vne-qty {
       display: inline-flex;
-      border: 1px solid #2d3545;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
       overflow: hidden;
-      background: #0b0d10;
+      background: #ffffff;
     }
     .vne-qty button {
-      width: 36px; height: 42px; border: 0; background: #14181f; color: #fff; font-size: 17px; cursor: pointer;
+      width: 36px; height: 42px; border: 0; background: #f8fafc; color: #0f172a; font-size: 17px; cursor: pointer;
     }
     .vne-qty input {
-      width: 48px; height: 42px; border: 0; border-left: 1px solid #262c36; border-right: 1px solid #262c36;
-      text-align: center; font-weight: 700; color: #fff; background: #0b0d10;
+      width: 48px; height: 42px; border: 0; border-left: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0;
+      text-align: center; font-weight: 700; color: #0f172a; background: #ffffff;
     }
     .vne-btn-red {
-      height: 42px; padding: 0 20px; border: 0; border-radius: 6px;
-      background: #e11d2e; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
+      height: 42px; padding: 0 20px; border: 1px solid #0f172a; border-radius: 6px;
+      background: #0f172a; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
     }
+    .vne-btn-red:hover { background: #1e293b; border-color: #1e293b; }
     .vne-btn-wa {
       height: 42px; padding: 0 18px; border: 0; border-radius: 6px;
       background: #16a34a; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
     }
+    .vne-btn-wa:hover { background: #15803d; }
 
     .vne-meta-line {
-      display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: #9ca3af;
-      padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #262c36;
+      display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: #475569;
+      padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0;
     }
-    .vne-meta-line strong { color: #e5e7eb; }
-    .vne-trust small { display: block; color: #cbd5e1; font-weight: 700; margin-bottom: 8px; }
+    .vne-meta-line strong { color: #0f172a; }
+    .vne-trust small { display: block; color: #334155; font-weight: 700; margin-bottom: 8px; }
     .vne-pay-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .vne-pay-row span {
-      background: #0b0d10; border: 1px solid #262c36; color: #e5e7eb;
+      background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a;
       font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 5px;
     }
 
     .vne-section {
-      background: #14181f;
-      border: 1px solid #262c36;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 20px 24px;
       margin-top: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .vne-section h2 {
-      font-size: 14px; text-transform: uppercase; letter-spacing: 0.8px; color: #fff;
-      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #262c36;
+      font-size: 14px; text-transform: uppercase; letter-spacing: 0.8px; color: #0f172a;
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;
     }
-    .vne-bullets { padding-left: 20px; color: #cbd5e1; line-height: 1.85; font-size: 14px; }
+    .vne-bullets { padding-left: 20px; color: #334155; line-height: 1.85; font-size: 14px; }
 
     .vne-info-table {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;
     }
     .vne-info-cell {
-      background: #0b0d10; border: 1px solid #262c36; border-radius: 6px; padding: 12px 14px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 14px;
     }
-    .vne-info-cell span { display: block; font-size: 11px; text-transform: uppercase; color: #9ca3af; margin-bottom: 4px; }
-    .vne-info-cell strong { color: #fff; font-size: 13.5px; }
+    .vne-info-cell span { display: block; font-size: 11px; text-transform: uppercase; color: #64748b; margin-bottom: 4px; }
+    .vne-info-cell strong { color: #0f172a; font-size: 13.5px; }
 
     .vne-related-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
     .vne-rel-card {
-      position: relative; background: #0b0d10; border: 1px solid #262c36; border-radius: 8px;
-      padding: 12px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #f3f4f6;
+      position: relative; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 12px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #0f172a;
     }
+    .vne-rel-card:link, .vne-rel-card:visited, .vne-rel-card:active { color: #0f172a; }
     .vne-rel-card:hover { border-color: #e11d2e; }
     .vne-rel-badge {
       position: absolute; top: 8px; left: 8px; background: #e11d2e; color: #fff;
       font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 4px;
     }
-    .vne-rel-card img { width: 100%; height: 120px; object-fit: contain; background: #14181f; border-radius: 6px; padding: 6px; display: block; }
-    .vne-rel-card small { color: #9ca3af; font-size: 11px; }
-    .vne-rel-card h3 { font-size: 13px; line-height: 1.35; color: #fff; }
-    .vne-rel-card strong { margin-top: auto; font-size: 14px; color: #fff; }
+    .vne-rel-card img { width: 100%; height: 120px; object-fit: contain; background: #f8fafc; border-radius: 6px; padding: 6px; display: block; }
+    .vne-rel-card small { color: #64748b; font-size: 11px; }
+    .vne-rel-card h3 { font-size: 13px; line-height: 1.35; color: #0f172a; }
+    .vne-rel-card strong { margin-top: auto; font-size: 14px; color: #0f172a; }
 
-    /* Shared Perks & Footer fallback (matches styles.css) */
+    /* Shared Perks & Footer (White Theme) */
     .vne-perks {
-      background: #11151d;
-      border-top: 1px solid #262c36;
-      border-bottom: 1px solid #262c36;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
       padding: 24px 0;
     }
     .vne-perks-grid {
@@ -339,8 +345,8 @@
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      background: #14181f;
-      border: 1px solid #262c36;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 14px;
     }
@@ -350,8 +356,8 @@
       height: 34px;
       padding: 0 6px;
       border-radius: 6px;
-      background: #0b0d10;
-      border: 1px solid #2e3645;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
       color: #e11d2e;
       font-size: 11px;
       font-weight: 900;
@@ -359,12 +365,12 @@
       place-items: center;
       letter-spacing: 0.4px;
     }
-    .vne-perk strong { display: block; font-size: 13.5px; color: #fff; margin-bottom: 3px; }
-    .vne-perk span { display: block; font-size: 12px; line-height: 1.45; color: #9ca3af; }
+    .vne-perk strong { display: block; font-size: 13.5px; color: #0f172a; margin-bottom: 3px; }
+    .vne-perk span { display: block; font-size: 12px; line-height: 1.45; color: #475569; }
 
     .vne-footer {
-      background: #080a0e;
-      color: #9ca3af;
+      background: #ffffff;
+      color: #475569;
       padding: 36px 0 20px;
     }
     .vne-footer-grid {
@@ -373,7 +379,7 @@
       gap: 28px;
     }
     .vne-footer h4 {
-      color: #fff;
+      color: #0f172a;
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.8px;
@@ -381,21 +387,21 @@
     }
     .vne-footer a {
       display: block;
-      color: #9ca3af;
+      color: #475569;
       text-decoration: none;
       font-size: 13px;
       margin-bottom: 7px;
     }
-    .vne-footer a:hover { color: #fff; }
-    .vne-contact-col p { font-size: 12.5px; line-height: 1.6; color: #9ca3af; margin-bottom: 8px; }
-    .vne-contact-col strong { color: #e5e7eb; }
+    .vne-footer a:hover { color: #e11d2e; }
+    .vne-contact-col p { font-size: 12.5px; line-height: 1.6; color: #475569; margin-bottom: 8px; }
+    .vne-contact-col strong { color: #0f172a; }
     .vne-web-links {
       margin-top: 10px;
       padding-top: 8px;
-      border-top: 1px solid #1b202a;
+      border-top: 1px solid #e2e8f0;
     }
     .vne-web-links a {
-      color: #e5e7eb;
+      color: #0f172a;
       font-size: 12.5px;
       margin-bottom: 5px;
     }
@@ -404,19 +410,19 @@
     .vne-footer-meta {
       margin-top: 26px;
       padding-top: 20px;
-      border-top: 1px solid #1b202a;
+      border-top: 1px solid #e2e8f0;
       display: grid;
       grid-template-columns: repeat(2, minmax(220px, 1fr));
       gap: 24px;
     }
-    .vne-meta-title { display: block; font-size: 12px; font-weight: 700; color: #e5e7eb; margin-bottom: 10px; }
+    .vne-meta-title { display: block; font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
     .vne-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .vne-chip {
       display: inline-flex;
       align-items: center;
-      background: #14181f;
-      border: 1px solid #262c36;
-      color: #f3f4f6 !important;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #0f172a !important;
       font-size: 11.5px;
       font-weight: 700;
       padding: 6px 10px;
@@ -424,7 +430,7 @@
       text-decoration: none;
       margin-bottom: 0 !important;
     }
-    .vne-chip:hover { border-color: #e11d2e; }
+    .vne-chip:hover { border-color: #e11d2e; color: #e11d2e !important; }
 
     .vne-pay-logos {
       display: flex;
@@ -460,7 +466,7 @@
     .vne-footer-bottom {
       margin-top: 22px;
       padding-top: 14px;
-      border-top: 1px solid #151922;
+      border-top: 1px solid #e2e8f0;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -471,7 +477,7 @@
     @media (max-width: 1024px) {
       .vne-pdp-grid { grid-template-columns: 1fr; }
       .vne-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .vne-perks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vne-perks-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .vne-footer-grid { grid-template-columns: repeat(2, minmax(180px, 1fr)); }
       .vne-footer-meta { grid-template-columns: 1fr; }
     }
@@ -601,7 +607,7 @@
     </section>
   </main>
 
-  <!-- Reference-Structured Dark Perks Strip -->
+  <!-- Reference-Structured Light Perks Strip -->
   <section class="vne-perks">
     <div class="wrap vne-perks-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
       <div class="vne-perk">
@@ -628,7 +634,7 @@
     </div>
   </section>
 
-  <!-- Reference-Structured Dark Footer -->
+  <!-- Reference-Structured Light Footer -->
   <footer class="vne-footer">
     <div class="wrap vne-footer-grid">
       <div>
