@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Product Details | VNE Store</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { max-width: 100%; overflow-x: hidden; }
@@ -301,33 +302,16 @@
     .vne-rel-card h3 { font-size: 13px; line-height: 1.35; color: #fff; }
     .vne-rel-card strong { margin-top: auto; font-size: 14px; color: #fff; }
 
-    .vne-perks { background: #11151d; border-top: 1px solid #262c36; padding: 24px 0; }
-    .vne-perks-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .vne-perk { background: #14181f; border: 1px solid #262c36; border-radius: 8px; padding: 14px; }
-    .vne-perk strong { display: block; font-size: 13.5px; color: #fff; margin-bottom: 3px; }
-    .vne-perk span { font-size: 12px; color: #9ca3af; }
-
-    .vne-footer { background: #080a0e; border-top: 1px solid #1e2430; color: #9ca3af; padding: 32px 0 18px; }
-    .vne-footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px; }
-    .vne-footer h4 { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
-    .vne-footer a, .vne-footer span { display: block; color: #9ca3af; text-decoration: none; font-size: 13px; margin-bottom: 6px; }
-    .vne-footer a:hover { color: #fff; }
-    .vne-footer-bottom {
-      margin-top: 22px; padding-top: 14px; border-top: 1px solid #1e2430;
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px;
-    }
-
     @media (max-width: 1024px) {
       .vne-pdp-grid { grid-template-columns: 1fr; }
       .vne-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .vne-perks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
       .vne-gallery { grid-template-columns: 1fr; }
       .vne-thumbs { flex-direction: row; order: 2; }
       .vne-thumb { width: 64px; height: 64px; }
       .vne-stage { height: 280px; }
-      .vne-related-grid, .vne-perks-grid { grid-template-columns: 1fr; }
+      .vne-related-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -432,39 +416,108 @@
     </section>
   </main>
 
+  <!-- Reference-Structured Dark Perks Strip -->
   <section class="vne-perks">
     <div class="wrap vne-perks-grid">
-      <div class="vne-perk"><strong>Free Shipping</strong><span>Orders over PKR 5,000</span></div>
-      <div class="vne-perk"><strong>24/7 Support</strong><span>WhatsApp &amp; IT Desk</span></div>
-      <div class="vne-perk"><strong>Online Payment</strong><span>EasyPaisa, JazzCash &amp; Bank</span></div>
-      <div class="vne-perk"><strong>Fast Delivery</strong><span>Karachi &amp; Nationwide</span></div>
+      <div class="vne-perk">
+        <span class="vne-perk-ico">PKG</span>
+        <div>
+          <strong>Free Shipping.</strong>
+          <span>Enjoy free shipping on orders over PKR 5,000.</span>
+        </div>
+      </div>
+      <div class="vne-perk">
+        <span class="vne-perk-ico">24/7</span>
+        <div>
+          <strong>24/7 Support.</strong>
+          <span>Round-the-clock IT &amp; WhatsApp desk.</span>
+        </div>
+      </div>
+      <div class="vne-perk">
+        <span class="vne-perk-ico">PAY</span>
+        <div>
+          <strong>Online Payment.</strong>
+          <span>EasyPaisa, JazzCash, COD &amp; bank transfer.</span>
+        </div>
+      </div>
+      <div class="vne-perk">
+        <span class="vne-perk-ico">FST</span>
+        <div>
+          <strong>Fast Delivery.</strong>
+          <span>Swift dispatch in Karachi &amp; nationwide.</span>
+        </div>
+      </div>
     </div>
   </section>
 
+  <!-- Reference-Structured Dark Footer -->
   <footer class="vne-footer">
     <div class="wrap vne-footer-grid">
       <div>
         <h4>Products</h4>
-        <a href="index.html#products">Networking</a>
+        <a href="index.html#products">Accessories</a>
+        <a href="index.html#products">Cables &amp; Patch Cords</a>
+        <a href="index.html#products">Cooling &amp; Power</a>
+        <a href="index.html#products">CCTV &amp; NVR</a>
+        <a href="index.html#products">Networking Switches</a>
+        <a href="index.html#products">POS Hardware</a>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <a href="index.html#products">Graphics Cards</a>
+        <a href="index.html#products">Processors</a>
+        <a href="index.html#products">Storage &amp; SSD</a>
+        <a href="index.html#products">Monitors</a>
+        <a href="index.html#products">Motherboards</a>
         <a href="index.html#products">Laptops &amp; PCs</a>
-        <a href="index.html#products">GPUs &amp; PCs</a>
-        <a href="index.html#products">CCTV</a>
       </div>
       <div>
         <h4>Useful Links</h4>
         <a href="index.html">Home</a>
-        <a href="index.html#explore">Categories</a>
+        <a href="index.html#explore">Shop &amp; Categories</a>
+        <a href="product.html">Product Details</a>
+        <a href="index.html#cartDrawer">Cart</a>
         <a href="admin.html">Admin Panel</a>
       </div>
-      <div>
+      <div class="vne-contact-col">
         <h4>Contact Us</h4>
-        <span>Nazimabad, Karachi, Pakistan</span>
-        <span>WhatsApp Orders in PKR</span>
+        <p><strong>Phone:</strong> 0300-0000000</p>
+        <p><strong>Address:</strong> Nazimabad, Karachi, Sindh, Pakistan</p>
+        <p><strong>Email:</strong> support@vnedigital.com</p>
       </div>
     </div>
+
+    <div class="wrap vne-footer-meta">
+      <div>
+        <span class="vne-meta-title">Payment System:</span>
+        <div class="vne-chip-row">
+          <span class="vne-chip">EasyPaisa</span>
+          <span class="vne-chip">JazzCash</span>
+          <span class="vne-chip">COD</span>
+          <span class="vne-chip">MasterCard</span>
+          <span class="vne-chip">VISA</span>
+        </div>
+      </div>
+      <div>
+        <span class="vne-meta-title">Shipping System:</span>
+        <div class="vne-chip-row">
+          <span class="vne-chip">VNE Dispatch</span>
+          <span class="vne-chip">TCS / Leopards</span>
+          <span class="vne-chip">Karachi Rider</span>
+        </div>
+      </div>
+      <div>
+        <span class="vne-meta-title">Our Social Links:</span>
+        <div class="vne-chip-row">
+          <a class="vne-chip" href="https://wa.me/923000000000" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="vne-chip" href="index.html">VNE Store</a>
+        </div>
+      </div>
+    </div>
+
     <div class="wrap vne-footer-bottom">
       <span>VNE Store • Hardware, Networking &amp; POS</span>
-      <span>Payment: EasyPaisa • JazzCash • COD • Bank</span>
+      <span>Karachi &amp; Nationwide PKR Orders</span>
     </div>
   </footer>
 
