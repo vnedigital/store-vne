@@ -18,6 +18,7 @@
     @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
     label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
     input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2d3545; background: #0b0e14; color: #fff; font-size: 14px; }
+    select[multiple] { min-height: 120px; padding: 8px; }
     .full { grid-column: 1 / -1; }
     .preview-img { width: 120px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid #334155; margin-top: 8px; display: none; }
     .prod-list { display: grid; gap: 10px; }
@@ -31,6 +32,7 @@
     .cat-tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .cat-tag { display: inline-flex; align-items: center; gap: 8px; background: #0b0e14; border: 1px solid #334155; padding: 6px 12px; border-radius: 999px; font-size: 13px; }
     .cat-tag button { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 15px; padding: 0; line-height: 1; }
+    .hint { font-size: 11.5px; color: #64748b; margin-top: 4px; }
     #loginScreen { max-width: 380px; margin: 100px auto; text-align: center; }
   </style>
 </head>
@@ -88,14 +90,54 @@
           </div>
 
           <div>
+            <label>Old Price (PKR) — Optional discount badge ke liye</label>
+            <input id="pOldPrice" type="number" placeholder="e.g. 22000" />
+          </div>
+
+          <div>
             <label>Upload Picture (PC/Mobile se select karein)</label>
             <input id="pFile" type="file" accept="image/*" />
+          </div>
+
+          <div>
+            <label>Availability</label>
+            <select id="pStock">
+              <option value="In Stock">In Stock</option>
+              <option value="Limited Stock">Limited Stock</option>
+              <option value="Pre-Order">Pre-Order</option>
+            </select>
           </div>
 
           <div class="full">
             <label>Ya Image URL Paste karein (optional agar file upload ki hai)</label>
             <input id="pUrl" type="url" placeholder="https://example.com/product.jpg" />
             <img id="imgPreview" class="preview-img" alt="Preview" />
+          </div>
+
+          <div>
+            <label>SKU (Optional)</label>
+            <input id="pSku" placeholder="e.g. VNE-SW24POE" />
+          </div>
+
+          <div>
+            <label>Delivery Note</label>
+            <input id="pDelivery" value="Karachi & Pakistan (PKR)" />
+          </div>
+
+          <div class="full">
+            <label>Extra Gallery Image URLs (comma ya new line se separate karein)</label>
+            <textarea id="pGallery" rows="2" placeholder="https://example.com/angle-2.jpg, https://example.com/angle-3.jpg"></textarea>
+          </div>
+
+          <div class="full">
+            <label>Features &amp; Compatibility (har line ek bullet)</label>
+            <textarea id="pFeatures" rows="3" placeholder="24x Gigabit PoE+ Ports&#10;IEEE 802.3af/at Support&#10;Rackmount Metal Chassis"></textarea>
+          </div>
+
+          <div class="full">
+            <label>Related Products (Manual Select — Ctrl/Cmd ya Shift se multiple select karein)</label>
+            <select id="pRelatedIds" multiple></select>
+            <div class="hint">Sirf wahi products product.html ke Related Products section mein show honge jo aap yahan choose karenge.</div>
           </div>
 
           <div class="full">
@@ -126,7 +168,6 @@
     let products = JSON.parse(localStorage.getItem('vne_products')) || [];
     let uploadedBase64 = "";
 
-    // Login check
     if (sessionStorage.getItem('vne_admin_ok') === '1') showDashboard();
 
     document.getElementById('loginBtn').onclick = () => {
@@ -147,10 +188,10 @@
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('dashboard').style.display = 'block';
       renderCategories();
+      populateRelatedSelect(document.getElementById('editId').value, []);
       renderList();
     }
 
-    // Categories Logic
     function saveCategories() {
       localStorage.setItem('vne_categories', JSON.stringify(categories));
     }
@@ -158,12 +199,12 @@
     function renderCategories() {
       const select = document.getElementById('pCat');
       const currentVal = select.value;
-      select.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+      select.innerHTML = categories.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('');
       if (categories.includes(currentVal)) select.value = currentVal;
 
       document.getElementById('catTags').innerHTML = categories.map((c, idx) => `
         <span class="cat-tag">
-          ${c}
+          ${escapeHtml(c)}
           <button type="button" title="Delete Category" onclick="deleteCategory(${idx})">&times;</button>
         </span>
       `).join('');
@@ -180,7 +221,7 @@
       categories.push(val);
       saveCategories();
       renderCategories();
-      document.getElementById('pCat').value = val; // auto-select new category
+      document.getElementById('pCat').value = val;
       input.value = '';
     };
 
@@ -191,7 +232,26 @@
       renderCategories();
     };
 
-    // Image Upload Preview
+    function populateRelatedSelect(currentId, selectedIds = []) {
+      const select = document.getElementById('pRelatedIds');
+      if (!select) return;
+      const selectedSet = new Set((selectedIds || []).map(String));
+
+      select.innerHTML = products
+        .filter(item => item && String(item.id) !== String(currentId))
+        .map(item => {
+          const sel = selectedSet.has(String(item.id)) ? 'selected' : '';
+          return `<option value="${escapeAttr(item.id)}" ${sel}>${escapeHtml(item.name)} (${escapeHtml(item.cat || '')} • PKR ${Number(item.price || 0).toLocaleString()})</option>`;
+        })
+        .join('') || '<option disabled>Pehle kam az kam 2 products add karein</option>';
+    }
+
+    function getSelectedRelatedIds() {
+      const select = document.getElementById('pRelatedIds');
+      if (!select) return [];
+      return [...select.selectedOptions].map(opt => opt.value).filter(Boolean);
+    }
+
     document.getElementById('pFile').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -218,52 +278,82 @@
       localStorage.setItem('vne_products', JSON.stringify(products));
     }
 
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
     function renderList() {
       document.getElementById('count').textContent = products.length;
-      document.getElementById('prodList').innerHTML = products.map(p => `
-        <div class="prod-row">
-          <div class="prod-info">
-            <img src="${p.img || ''}" alt="" />
-            <div>
-              <strong>${p.name}</strong><br>
-              <small style="color:#94a3b8;">${p.cat} • PKR ${Number(p.price).toLocaleString()}</small>
+      document.getElementById('prodList').innerHTML = products.map(p => {
+        const relCount = Array.isArray(p.relatedIds) ? p.relatedIds.length : 0;
+        return `
+          <div class="prod-row">
+            <div class="prod-info">
+              <img src="${escapeAttr(p.img || '')}" alt="" />
+              <div>
+                <strong>${escapeHtml(p.name)}</strong><br>
+                <small style="color:#94a3b8;">${escapeHtml(p.cat)} • PKR ${Number(p.price).toLocaleString()} • Related: ${relCount}</small>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn-edit" onclick="editProduct(${p.id})">Edit</button>
+              <button class="btn-del" onclick="deleteProduct(${p.id})">Delete</button>
             </div>
           </div>
-          <div class="actions">
-            <button class="btn-edit" onclick="editProduct(${p.id})">Edit</button>
-            <button class="btn-del" onclick="deleteProduct(${p.id})">Delete</button>
-          </div>
-        </div>
-      `).join('') || '<p style="color:#94a3b8;font-size:13px;">Abhi koi product nahi hai.</p>';
+        `;
+      }).join('') || '<p style="color:#94a3b8;font-size:13px;">Abhi koi product nahi hai.</p>';
     }
 
     document.getElementById('prodForm').onsubmit = (e) => {
       e.preventDefault();
       const editId = document.getElementById('editId').value;
-      const imgUrl = document.getElementById('pUrl').value.trim();
-      const finalImg = uploadedBase64 || imgUrl;
+      const existing = editId ? products.find(p => String(p.id) === String(editId)) : null;
+      const id = existing ? existing.id : Date.now();
 
-      if (editId) {
-        const idx = products.findIndex(p => p.id == editId);
-        if (idx > -1) {
-          products[idx] = {
-            ...products[idx],
-            name: document.getElementById('pName').value.trim(),
-            cat: document.getElementById('pCat').value,
-            price: Number(document.getElementById('pPrice').value),
-            desc: document.getElementById('pDesc').value.trim(),
-            img: finalImg || products[idx].img
-          };
-        }
+      const imgUrl = document.getElementById('pUrl').value.trim();
+      const primaryImg = uploadedBase64 || imgUrl || (existing ? existing.img : '');
+      const extraGallery = document.getElementById('pGallery').value
+        .split(/\n|,/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      const images = [...new Set([primaryImg, ...extraGallery].filter(Boolean))];
+
+      const price = Number(document.getElementById('pPrice').value);
+      const oldPriceRaw = Number(document.getElementById('pOldPrice').value || 0);
+      const oldPrice = oldPriceRaw > price ? oldPriceRaw : null;
+
+      const desc = document.getElementById('pDesc').value.trim();
+      const features = document.getElementById('pFeatures').value
+        .split(/\n|•/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const payload = {
+        ...(existing || {}),
+        id,
+        name: document.getElementById('pName').value.trim(),
+        cat: document.getElementById('pCat').value,
+        price,
+        oldPrice,
+        img: images[0] || '',
+        images,
+        desc,
+        features: features.length ? features : desc.split(/\n|,/).map(s => s.trim()).filter(Boolean),
+        stock: document.getElementById('pStock').value || 'In Stock',
+        sku: document.getElementById('pSku').value.trim() || `VNE-${id}`,
+        delivery: document.getElementById('pDelivery').value.trim() || 'Karachi & Pakistan (PKR)',
+        relatedIds: getSelectedRelatedIds()
+      };
+
+      if (existing) {
+        const idx = products.findIndex(p => String(p.id) === String(editId));
+        if (idx > -1) products[idx] = payload;
       } else {
-        products.unshift({
-          id: Date.now(),
-          name: document.getElementById('pName').value.trim(),
-          cat: document.getElementById('pCat').value,
-          price: Number(document.getElementById('pPrice').value),
-          desc: document.getElementById('pDesc').value.trim(),
-          img: finalImg
-        });
+        products.unshift(payload);
       }
 
       saveStorage();
@@ -273,23 +363,37 @@
     };
 
     window.editProduct = (id) => {
-      const p = products.find(x => x.id === id);
+      const p = products.find(x => String(x.id) === String(id));
       if (!p) return;
+
       document.getElementById('editId').value = p.id;
-      document.getElementById('pName').value = p.name;
-      if (!categories.includes(p.cat)) {
+      document.getElementById('pName').value = p.name || '';
+      if (p.cat && !categories.includes(p.cat)) {
         categories.push(p.cat);
         saveCategories();
         renderCategories();
       }
-      document.getElementById('pCat').value = p.cat;
-      document.getElementById('pPrice').value = p.price;
-      document.getElementById('pDesc').value = p.desc;
+      document.getElementById('pCat').value = p.cat || categories[0] || '';
+      document.getElementById('pPrice').value = p.price || '';
+      document.getElementById('pOldPrice').value = p.oldPrice || '';
+      document.getElementById('pStock').value = p.stock || 'In Stock';
+      document.getElementById('pSku').value = p.sku || '';
+      document.getElementById('pDelivery').value = p.delivery || 'Karachi & Pakistan (PKR)';
+      document.getElementById('pDesc').value = p.desc || '';
+      document.getElementById('pFeatures').value = Array.isArray(p.features) ? p.features.join('\n') : '';
+
+      const galleryList = Array.isArray(p.images) ? p.images : (p.img ? [p.img] : []);
+      const extraOnly = galleryList.slice(1).filter(src => src && !src.startsWith('data:'));
+      document.getElementById('pGallery').value = extraOnly.join('\n');
+
       document.getElementById('pUrl').value = (p.img && !p.img.startsWith('data:')) ? p.img : '';
       uploadedBase64 = (p.img && p.img.startsWith('data:')) ? p.img : '';
 
       const prev = document.getElementById('imgPreview');
       if (p.img) { prev.src = p.img; prev.style.display = 'block'; }
+      else { prev.style.display = 'none'; }
+
+      populateRelatedSelect(p.id, p.relatedIds || []);
 
       document.getElementById('formTitle').textContent = 'Edit Product';
       document.getElementById('saveBtn').textContent = 'Update Product';
@@ -299,19 +403,26 @@
 
     window.deleteProduct = (id) => {
       if (!confirm('Is product ko delete karna hai?')) return;
-      products = products.filter(p => p.id !== id);
+      products = products.filter(p => String(p.id) !== String(id));
+      products = products.map(p => ({
+        ...p,
+        relatedIds: Array.isArray(p.relatedIds) ? p.relatedIds.filter(rid => String(rid) !== String(id)) : []
+      }));
       saveStorage();
+      populateRelatedSelect(document.getElementById('editId').value, getSelectedRelatedIds());
       renderList();
     };
 
     function resetForm() {
       document.getElementById('prodForm').reset();
       document.getElementById('editId').value = '';
+      document.getElementById('pDelivery').value = 'Karachi & Pakistan (PKR)';
       uploadedBase64 = '';
       document.getElementById('imgPreview').style.display = 'none';
       document.getElementById('formTitle').textContent = 'Add New Product';
       document.getElementById('saveBtn').textContent = 'Save Product';
       document.getElementById('cancelEditBtn').style.display = 'none';
+      populateRelatedSelect('', []);
     }
     document.getElementById('cancelEditBtn').onclick = resetForm;
   </script>
