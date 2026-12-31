@@ -66,6 +66,13 @@
       border-radius: 6px;
       border: 1px solid #d1d5db;
     }
+    .brand-fallback {
+      color: #fff;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      font-size: 1.25rem;
+    }
+    .brand-fallback span { color: #e11d2e; }
     .vne-search {
       flex: 1;
       min-width: 200px;
@@ -468,6 +475,8 @@
       .vne-footer-meta { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
+      .brand-logo { height: 34px; max-width: 145px; padding: 3px 8px; }
+      .brand-fallback { font-size: 1.05rem; }
       .vne-gallery { grid-template-columns: 1fr; }
       .vne-thumbs { flex-direction: row; order: 2; }
       .vne-thumb { width: 64px; height: 64px; }
@@ -492,7 +501,14 @@
   <header class="vne-header">
     <div class="wrap vne-header-inner">
       <a class="vne-brand" href="index.html">
-        <img src="./vne-store-logo.jpg?v=2" alt="VNE Store" class="brand-logo" />
+        <img
+          src="./final.vne%20store%20logo.png?v=5"
+          alt="VNE Store"
+          class="brand-logo"
+          onload="var f=this.nextElementSibling;if(f)f.style.display='none';"
+          onerror="this.style.display='none';var f=this.nextElementSibling;if(f)f.style.display='inline';"
+        />
+        <span class="brand-fallback">VNE<span>STORE</span></span>
       </a>
       <form class="vne-search" action="index.html" method="get">
         <input type="search" name="q" placeholder="Search GPUs, Laptops, CCTV, POS..." />
