@@ -24,7 +24,7 @@
   <!-- Hero Slider (MSI-style) -->
   <section class="slider-wrap" id="heroSlider" aria-label="Featured Promotions">
     <div class="slides" id="slidesTrack">
-      <article class="slide" style="background: linear-gradient(95deg, #050814 38%, rgba(5,8,20,0.45) 70%, rgba(5,8,20,0.2) 100%), url('hero-bg.jpg') right center / cover no-repeat;">
+      <article class="slide" style="background: linear-gradient(95deg, #050814 38%, rgba(5,8,20,0.45) 70%, rgba(5,8,20,0.2) 100%), radial-gradient(circle at 75% 45%, rgba(225,29,46,.32), transparent 55%);">
         <div class="wrap slide-inner">
           <span class="tag">NEW ARRIVAL</span>
           <h2>PLAY 2027 ON ULTRA.</h2>
@@ -193,4 +193,16 @@
             <option value="Accessories">Accessories</option>
           </select>
           <input id="pPrice" type="number" placeholder="Price in PKR (e.g. 18500)" required />
-          <input id="pImage" type="url" placeholder="
+          <input id="pImage" type="url" placeholder="Image URL (https://...)" />
+          <textarea id="pDesc" rows="3" placeholder="Short description / specs"></textarea>
+          <button type="submit" class="cta">Save Product</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay" class="overlay"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
