@@ -92,6 +92,60 @@
     </div>
   </aside>
 
+  <!-- Product Detail Modal (Opens when clicking a product card) -->
+  <div id="productModal" class="pdp-modal" aria-hidden="true">
+    <div class="pdp-box">
+      <button id="closePdp" class="pdp-close" aria-label="Close product details">&times;</button>
+
+      <div id="pdpBreadcrumb" class="pdp-crumb"></div>
+
+      <div class="pdp-grid">
+        <div class="pdp-gallery">
+          <div id="pdpThumbs" class="pdp-thumbs"></div>
+          <div class="pdp-stage">
+            <span id="pdpBadge" class="pdp-badge" style="display:none;"></span>
+            <img id="pdpMainImg" src="" alt="" />
+          </div>
+        </div>
+
+        <div class="pdp-info">
+          <h2 id="pdpTitle"></h2>
+          <p id="pdpShortDesc" class="pdp-short"></p>
+
+          <div class="pdp-price-row">
+            <span id="pdpOldPrice" class="pdp-old-price" style="display:none;"></span>
+            <strong id="pdpPrice" class="pdp-price"></strong>
+          </div>
+
+          <div class="pdp-actions">
+            <div class="qty-box">
+              <button type="button" id="pdpQtyMinus">−</button>
+              <input type="number" id="pdpQty" value="1" min="1" />
+              <button type="button" id="pdpQtyPlus">+</button>
+            </div>
+            <button type="button" id="pdpAddCart" class="pdp-btn-cart">ADD TO CART</button>
+            <button type="button" id="pdpBuyNow" class="pdp-btn-buy">BUY NOW</button>
+          </div>
+
+          <div class="pdp-trust">
+            <small>Guaranteed Safe Checkout • Karachi & Pakistan Delivery</small>
+            <div class="pdp-badges">
+              <span>EasyPaisa</span>
+              <span>JazzCash</span>
+              <span>COD</span>
+              <span>Bank / Card</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdp-specs">
+        <h3>Features & Compatibility</h3>
+        <ul id="pdpFeatures"></ul>
+      </div>
+    </div>
+  </div>
+
   <!-- Hidden Admin Panel Modal (Only visible via ?admin=1 or Ctrl+Shift+A) -->
   <div id="adminModal" class="admin-modal">
     <div class="admin-box">
