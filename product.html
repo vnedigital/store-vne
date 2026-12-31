@@ -4,8 +4,103 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Product Details | VNE Store</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="pdp-light.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body.aga-pdp { font-family: system-ui, -apple-system, sans-serif; background: #f5f7fa; color: #1f2937; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+
+    .aga-topbar { background: #0b3b78; color: #e5eefb; font-size: 12px; }
+    .aga-topbar-inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .aga-topbar a { color: #fff; text-decoration: none; font-weight: 600; }
+
+    .aga-header { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 14px 0; }
+    .aga-header-inner { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .aga-brand { color: #0b3b78; text-decoration: none; font-size: 1.35rem; font-weight: 900; letter-spacing: 0.6px; }
+    .aga-brand span { color: #2563eb; }
+    .aga-search { flex: 1; min-width: 220px; display: flex; border: 1px solid #cbd5e1; border-radius: 4px; overflow: hidden; background: #fff; }
+    .aga-search input { flex: 1; border: 0; padding: 10px 12px; font-size: 14px; color: #111827; outline: none; }
+    .aga-search button { border: 0; background: #0b3b78; color: #fff; padding: 0 16px; font-weight: 700; cursor: pointer; }
+    .aga-header-actions { display: flex; align-items: center; gap: 12px; }
+    .aga-header-actions a { color: #1f2937; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .aga-cart-link { background: #2563eb; color: #fff !important; padding: 8px 14px; border-radius: 4px; }
+
+    .aga-catbar { background: #0f4c97; color: #fff; }
+    .aga-catbar-inner { display: flex; align-items: center; gap: 18px; min-height: 44px; overflow-x: auto; white-space: nowrap; }
+    .aga-catbar a { color: #e5eefb; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .aga-browse { background: #09356b; color: #fff !important; padding: 8px 14px; border-radius: 3px; }
+
+    .aga-main { padding: 22px 0 36px; }
+    .aga-crumb-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 12.5px; color: #6b7280; }
+    .aga-back { color: #0b3b78; text-decoration: none; font-weight: 700; }
+
+    .aga-pdp-grid { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 26px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 34px; align-items: start; }
+    .aga-gallery { display: grid; grid-template-columns: 78px 1fr; gap: 14px; align-items: start; }
+    .aga-thumbs { display: flex; flex-direction: column; gap: 10px; }
+    .aga-thumb { width: 78px; height: 78px; border: 1px solid #d1d5db; background: #fff; border-radius: 4px; padding: 4px; cursor: pointer; }
+    .aga-thumb.active, .aga-thumb:hover { border-color: #2563eb; }
+    .aga-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .aga-stage { position: relative; background: #fff; border: 1px solid #eef2f7; border-radius: 6px; height: 390px; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: hidden; }
+    .aga-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+    .aga-badge { position: absolute; top: 14px; left: 14px; background: #111827; color: #fff; font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 999px; }
+
+    .aga-info h1 { font-size: clamp(22px, 2.5vw, 30px); color: #111827; font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
+    .aga-short { color: #4b5563; font-size: 14px; line-height: 1.65; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid #e5e7eb; }
+    .aga-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+    .aga-old-price { color: #9ca3af; text-decoration: line-through; font-size: 17px; }
+    .aga-price { color: #111827; font-size: 26px; font-weight: 800; }
+
+    .aga-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .aga-qty { display: inline-flex; border: 1px solid #cbd5e1; border-radius: 4px; overflow: hidden; background: #fff; }
+    .aga-qty button { width: 36px; height: 42px; border: 0; background: #f9fafb; color: #111827; font-size: 17px; cursor: pointer; }
+    .aga-qty input { width: 46px; height: 42px; border: 0; border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb; text-align: center; font-weight: 700; color: #111827; background: #fff; }
+    .aga-btn-blue { height: 42px; padding: 0 20px; border: 0; border-radius: 4px; background: #2563eb; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .aga-btn-dark { height: 42px; padding: 0 18px; border: 0; border-radius: 4px; background: #1f2937; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+
+    .aga-meta-line { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: #6b7280; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #e5e7eb; }
+    .aga-trust small { display: block; color: #374151; font-weight: 700; margin-bottom: 8px; }
+    .aga-pay-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .aga-pay-row span { background: #f3f4f6; border: 1px solid #e5e7eb; color: #111827; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 4px; }
+
+    .aga-section { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 22px 24px; margin-top: 18px; }
+    .aga-section h2 { font-size: 18px; color: #111827; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #eef2f7; }
+    .aga-bullets { padding-left: 20px; color: #374151; line-height: 1.85; font-size: 14px; }
+    .aga-info-table { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); border-top: 1px solid #e5e7eb; border-left: 1px solid #e5e7eb; }
+    .aga-info-cell { border-right: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; padding: 12px 14px; background: #fff; }
+    .aga-info-cell span { display: block; font-size: 11px; text-transform: uppercase; color: #6b7280; margin-bottom: 4px; }
+    .aga-info-cell strong { color: #111827; font-size: 13.5px; }
+
+    .aga-related-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .aga-rel-card { position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #111827; }
+    .aga-rel-badge { position: absolute; top: 8px; left: 8px; background: #111827; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 999px; }
+    .aga-rel-card img { width: 100%; height: 125px; object-fit: contain; margin-bottom: 4px; }
+    .aga-rel-card small { color: #6b7280; font-size: 11px; }
+    .aga-rel-card h3 { font-size: 13px; line-height: 1.35; color: #111827; }
+    .aga-rel-card strong { margin-top: auto; font-size: 14px; color: #0b3b78; }
+
+    .aga-perks { background: #0d3a73; color: #fff; padding: 26px 0; }
+    .aga-perks-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .aga-perk strong { display: block; font-size: 14px; margin-bottom: 3px; }
+    .aga-perk span { font-size: 12.5px; color: #dbeafe; }
+
+    .aga-footer { background: #08274f; color: #cbd5e1; padding: 34px 0 18px; }
+    .aga-footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px; }
+    .aga-footer h4 { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
+    .aga-footer a, .aga-footer span { display: block; color: #cbd5e1; text-decoration: none; font-size: 13px; margin-bottom: 6px; }
+    .aga-footer-bottom { margin-top: 24px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.14); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #93c5fd; }
+
+    @media (max-width: 1024px) {
+      .aga-pdp-grid { grid-template-columns: 1fr; }
+      .aga-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .aga-perks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .aga-gallery { grid-template-columns: 1fr; }
+      .aga-thumbs { flex-direction: row; order: 2; }
+      .aga-thumb { width: 64px; height: 64px; }
+      .aga-related-grid, .aga-perks-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body class="aga-pdp">
   <div class="aga-topbar">
@@ -20,7 +115,7 @@
       <a class="aga-brand" href="index.html">VNE<span>STORE</span></a>
       <form class="aga-search" action="index.html" method="get">
         <input type="search" name="q" placeholder="Search for products..." />
-        <button type="submit" aria-label="Search">Search</button>
+        <button type="submit">Search</button>
       </form>
       <div class="aga-header-actions">
         <a href="admin.html">Admin</a>
