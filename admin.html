@@ -27,6 +27,10 @@
     .actions { display: flex; gap: 8px; }
     .btn-edit { background: #2563eb; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; }
     .btn-del { background: #dc2626; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+    .cat-add-row { display: flex; gap: 10px; margin-bottom: 12px; }
+    .cat-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-tag { display: inline-flex; align-items: center; gap: 8px; background: #0b0e14; border: 1px solid #334155; padding: 6px 12px; border-radius: 999px; font-size: 13px; }
+    .cat-tag button { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 15px; padding: 0; line-height: 1; }
     #loginScreen { max-width: 380px; margin: 100px auto; text-align: center; }
   </style>
 </head>
@@ -52,6 +56,16 @@
     </header>
 
     <div class="wrap">
+      <!-- Manage Categories Card -->
+      <div class="card">
+        <h3 style="margin-top:0;">Manage Categories</h3>
+        <form id="catForm" class="cat-add-row">
+          <input id="newCatInput" placeholder="Nayi category ka naam (e.g. Server Racks, Processors)" required />
+          <button type="submit" class="btn" style="white-space:nowrap;">+ Add Category</button>
+        </form>
+        <div id="catTags" class="cat-tags"></div>
+      </div>
+
       <!-- Add / Edit Product Form -->
       <div class="card">
         <h3 id="formTitle" style="margin-top:0;">Add New Product</h3>
@@ -65,14 +79,7 @@
 
           <div>
             <label>Category *</label>
-            <select id="pCat" required>
-              <option value="Networking">Networking</option>
-              <option value="Laptops & PCs">Laptops & PCs</option>
-              <option value="GPUs & PCs">GPUs & PCs</option>
-              <option value="CCTV">CCTV</option>
-              <option value="POS & Software">POS & Software</option>
-              <option value="Accessories">Accessories</option>
-            </select>
+            <select id="pCat" required></select>
           </div>
 
           <div>
@@ -112,7 +119,10 @@
   </div>
 
   <script>
-    const ADMIN_PASS = "vneadmin2027"; // Apna password yahan change karein
+    const ADMIN_PASS = "vneadmin2027";
+    const defaultCats = ["Networking", "Laptops & PCs", "GPUs & PCs", "CCTV", "POS & Software", "Accessories"];
+
+    let categories = JSON.parse(localStorage.getItem('vne_categories')) || defaultCats;
     let products = JSON.parse(localStorage.getItem('vne_products')) || [];
     let uploadedBase64 = "";
 
@@ -136,8 +146,50 @@
     function showDashboard() {
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('dashboard').style.display = 'block';
+      renderCategories();
       renderList();
     }
+
+    // Categories Logic
+    function saveCategories() {
+      localStorage.setItem('vne_categories', JSON.stringify(categories));
+    }
+
+    function renderCategories() {
+      const select = document.getElementById('pCat');
+      const currentVal = select.value;
+      select.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (categories.includes(currentVal)) select.value = currentVal;
+
+      document.getElementById('catTags').innerHTML = categories.map((c, idx) => `
+        <span class="cat-tag">
+          ${c}
+          <button type="button" title="Delete Category" onclick="deleteCategory(${idx})">&times;</button>
+        </span>
+      `).join('');
+    }
+
+    document.getElementById('catForm').onsubmit = (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newCatInput');
+      const val = input.value.trim();
+      if (!val) return;
+      if (categories.some(c => c.toLowerCase() === val.toLowerCase())) {
+        return alert('Ye category pehle se mojood hai!');
+      }
+      categories.push(val);
+      saveCategories();
+      renderCategories();
+      document.getElementById('pCat').value = val; // auto-select new category
+      input.value = '';
+    };
+
+    window.deleteCategory = (idx) => {
+      if (!confirm(`"${categories[idx]}" category ko delete karna hai?`)) return;
+      categories.splice(idx, 1);
+      saveCategories();
+      renderCategories();
+    };
 
     // Image Upload Preview
     document.getElementById('pFile').addEventListener('change', (e) => {
@@ -225,6 +277,11 @@
       if (!p) return;
       document.getElementById('editId').value = p.id;
       document.getElementById('pName').value = p.name;
+      if (!categories.includes(p.cat)) {
+        categories.push(p.cat);
+        saveCategories();
+        renderCategories();
+      }
       document.getElementById('pCat').value = p.cat;
       document.getElementById('pPrice').value = p.price;
       document.getElementById('pDesc').value = p.desc;
