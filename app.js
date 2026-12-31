@@ -17,6 +17,14 @@ function safeLoadJSON(key, fallback) {
   }
 }
 
+function saveCart() {
+  try {
+    localStorage.setItem("vne_cart", JSON.stringify(cart));
+  } catch (err) {
+    console.warn("Cart save error", err);
+  }
+}
+
 function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -45,7 +53,7 @@ let savedCats = safeLoadJSON("vne_categories", defaultCats);
 const productCats = products.map(p => p && p.cat).filter(Boolean);
 const allCats = [...new Set([...savedCats, ...productCats])];
 
-let cart = [];
+let cart = safeLoadJSON("vne_cart", []);
 let currentCat = "All";
 let activePdpProduct = null;
 
@@ -95,7 +103,7 @@ function renderCategoryButtons() {
 
 // 2. Render Products
 function renderProducts() {
-  const q = searchInput ? searchInput.value.toLowerCase() : "";
+  const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
   const fallbackImg = "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80";
 
   const filtered = products.filter(p => {
@@ -129,12 +137,12 @@ function renderProducts() {
           </article>
         `;
       })
-      .join("") || '<p style="color:#94a3b8;padding:20px;">Is category mein abhi koi product nahi hai.</p>';
+      .join("") || '<p style="color:#64748b;padding:20px;">Is category mein abhi koi product nahi hai.</p>';
 }
 
 // 3. Product Detail Modal (PDP) - fallback helper if needed
 function openProductModal(id) {
-  const p = products.find(item => item && Number(item.id) === Number(id));
+  const p = products.find(item => item && String(item.id) === String(id));
   if (!p || !pdpModal) return;
   activePdpProduct = p;
 
@@ -218,10 +226,10 @@ function openProductModal(id) {
   const relGrid = document.getElementById("pdpRelatedGrid");
   if (relGrid) {
     const sameCat = products.filter(
-      x => x && x.id !== p.id && String(x.cat || "").toLowerCase() === String(p.cat || "").toLowerCase()
+      x => x && String(x.id) !== String(p.id) && String(x.cat || "").toLowerCase() === String(p.cat || "").toLowerCase()
     );
     const others = products.filter(
-      x => x && x.id !== p.id && String(x.cat || "").toLowerCase() !== String(p.cat || "").toLowerCase()
+      x => x && String(x.id) !== String(p.id) && String(x.cat || "").toLowerCase() !== String(p.cat || "").toLowerCase()
     );
     const related = [...sameCat, ...others].slice(0, 4);
 
@@ -240,7 +248,7 @@ function openProductModal(id) {
             `;
           })
           .join("")
-      : '<p style="color:#94a3b8;font-size:13px;">Aur products admin panel se add karein.</p>';
+      : '<p style="color:#64748b;font-size:13px;">Aur products admin panel se add karein.</p>';
   }
 
   pdpModal.classList.add("open");
@@ -266,7 +274,7 @@ productGrid?.addEventListener("click", e => {
   if (addBtn) {
     e.preventDefault();
     e.stopPropagation();
-    addToCart(Number(id), 1);
+    addToCart(id, 1);
     return;
   }
   e.preventDefault();
@@ -280,7 +288,7 @@ pdpModal?.addEventListener("click", e => {
   const id = card.dataset.relId;
   if (addBtn) {
     e.stopPropagation();
-    addToCart(Number(id), 1);
+    addToCart(id, 1);
     cartDrawer?.classList.add("open");
     overlay?.classList.add("show");
     return;
@@ -315,18 +323,19 @@ document.getElementById("pdpBuyNow")?.addEventListener("click", () => {
 
 // 4. Cart Logic
 window.addToCart = (id, qty = 1) => {
-  const item = products.find(p => p && Number(p.id) === Number(id));
+  const item = products.find(p => p && String(p.id) === String(id));
   if (!item) return;
-  const existing = cart.find(c => Number(c.id) === Number(id));
+  const existing = cart.find(c => String(c.id) === String(id));
   if (existing) existing.qty += qty;
   else cart.push({ ...item, qty });
+  saveCart();
   updateCartUI();
 };
 
 function updateCartUI() {
-  if (cartCount) cartCount.textContent = cart.reduce((s, i) => s + i.qty, 0);
+  if (cartCount) cartCount.textContent = cart.reduce((s, i) => s + Number(i.qty || 0), 0);
   if (cartTotal) {
-    cartTotal.textContent = "PKR " + cart.reduce((s, i) => s + Number(i.price || 0) * i.qty, 0).toLocaleString();
+    cartTotal.textContent = "PKR " + cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 0), 0).toLocaleString();
   }
   if (cartItems) {
     cartItems.innerHTML =
@@ -334,17 +343,18 @@ function updateCartUI() {
         .map(
           i => `
             <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;">
-              <div><strong>${escapeHtml(i.name)}</strong><br><small>x${i.qty} • PKR ${Number(i.price || 0).toLocaleString()}</small></div>
-              <button type="button" onclick="removeFromCart(${escapeHtml(i.id)})" style="background:none;border:none;color:#ef4444;cursor:pointer;">&times;</button>
+              <div><strong>${escapeHtml(i.name)}</strong><br><small>x${escapeHtml(i.qty)} • PKR ${Number(i.price || 0).toLocaleString()}</small></div>
+              <button type="button" onclick="removeFromCart('${escapeHtml(i.id)}')" style="background:none;border:none;color:#e11d2e;font-size:16px;font-weight:700;cursor:pointer;">&times;</button>
             </div>
           `
         )
-        .join("") || '<p style="color:#94a3b8;font-size:13px;">Cart is empty.</p>';
+        .join("") || '<p style="color:#64748b;font-size:13px;">Cart is empty.</p>';
   }
 }
 
 window.removeFromCart = id => {
-  cart = cart.filter(c => Number(c.id) !== Number(id));
+  cart = cart.filter(c => String(c.id) !== String(id));
+  saveCart();
   updateCartUI();
 };
 
@@ -379,7 +389,7 @@ if (waBtn) {
     const name = document.getElementById("customerName").value || "Customer";
     const addr = document.getElementById("customerAddress").value || "Pakistan";
     const list = cart
-      .map(i => `- ${i.name} (x${i.qty}) = PKR ${(Number(i.price || 0) * i.qty).toLocaleString()}`)
+      .map(i => `- ${i.name} (x${i.qty}) = PKR ${(Number(i.price || 0) * Number(i.qty || 0)).toLocaleString()}`)
       .join("%0A");
     const total = cartTotal.textContent;
     window.open(
@@ -416,9 +426,26 @@ if (track && bars) {
 }
 
 // 6. Sync & Init
+function applyUrlParams() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    if (q && searchInput) {
+      searchInput.value = q;
+    }
+    const id = params.get("id");
+    if (id) {
+      openProductModal(id);
+    }
+  } catch (err) {
+    console.warn("URL param parse error", err);
+  }
+}
+
 function initStorefront() {
   products = safeLoadJSON("vne_products", defaultProducts);
   savedCats = safeLoadJSON("vne_categories", defaultCats);
+  cart = safeLoadJSON("vne_cart", cart);
   const dynamicCats = products.map(p => p && p.cat).filter(Boolean);
   allCats.length = 0;
   allCats.push(...new Set([...savedCats, ...dynamicCats]));
@@ -429,7 +456,7 @@ function initStorefront() {
 }
 
 window.addEventListener("storage", e => {
-  if (e.key === "vne_products" || e.key === "vne_categories") {
+  if (e.key === "vne_products" || e.key === "vne_categories" || e.key === "vne_cart") {
     initStorefront();
   }
 });
@@ -441,7 +468,11 @@ document.addEventListener("visibilitychange", () => {
 });
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initStorefront);
+  document.addEventListener("DOMContentLoaded", () => {
+    initStorefront();
+    applyUrlParams();
+  });
 } else {
   initStorefront();
+  applyUrlParams();
 }
