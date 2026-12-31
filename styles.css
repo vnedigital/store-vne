@@ -599,6 +599,37 @@ body.msi-theme { background: var(--bg); color: var(--txt); }
   line-height: 1;
 }
 
+.vne-pay-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vne-logo-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  min-width: 86px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.vne-logo-card:hover {
+  border-color: var(--red);
+  transform: translateY(-1px);
+}
+.vne-logo-card img {
+  display: block;
+  max-height: 26px;
+  max-width: 104px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
 .vne-footer-bottom {
   margin-top: 22px;
   padding-top: 14px;
