@@ -368,6 +368,17 @@
     .vne-footer a:hover { color: #fff; }
     .vne-contact-col p { font-size: 12.5px; line-height: 1.6; color: #9ca3af; margin-bottom: 8px; }
     .vne-contact-col strong { color: #e5e7eb; }
+    .vne-web-links {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #1b202a;
+    }
+    .vne-web-links a {
+      color: #e5e7eb;
+      font-size: 12.5px;
+      margin-bottom: 5px;
+    }
+    .vne-web-links a:hover { color: #e11d2e; }
 
     .vne-footer-meta {
       margin-top: 26px;
@@ -393,6 +404,37 @@
       margin-bottom: 0 !important;
     }
     .vne-chip:hover { border-color: #e11d2e; }
+
+    .vne-pay-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .vne-logo-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      min-width: 86px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .vne-logo-card:hover {
+      border-color: #e11d2e;
+      transform: translateY(-1px);
+    }
+    .vne-logo-card img {
+      display: block;
+      max-height: 26px;
+      max-width: 104px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
 
     .vne-footer-bottom {
       margin-top: 22px;
@@ -592,27 +634,36 @@
         <p><strong>Phone:</strong> 0300-0000000</p>
         <p><strong>Address:</strong> Nazimabad, Karachi, Sindh, Pakistan</p>
         <p><strong>Email:</strong> support@vnedigital.com</p>
+        <div class="vne-web-links">
+          <a href="https://www.labs.vnedigital.com" target="_blank" rel="noopener">www.labs.vnedigital.com</a>
+          <a href="https://www.it.vnedigital.com" target="_blank" rel="noopener">www.it.vnedigital.com</a>
+          <a href="https://www.store.vnedigital.com" target="_blank" rel="noopener">www.store.vnedigital.com</a>
+        </div>
       </div>
     </div>
 
     <div class="wrap vne-footer-meta">
       <div>
         <span class="vne-meta-title">Payment System:</span>
-        <div class="vne-chip-row">
-          <span class="vne-chip">EasyPaisa</span>
-          <span class="vne-chip">JazzCash</span>
-          <span class="vne-chip">COD</span>
-          <span class="vne-chip">MasterCard</span>
-          <span class="vne-chip">VISA</span>
+        <div class="vne-pay-logos" aria-label="Supported Banks and Wallets">
+          <span class="vne-logo-card" title="EasyPaisa">
+            <img src="assets/payments/easypaisa.jpg" alt="EasyPaisa" />
+          </span>
+          <span class="vne-logo-card" title="JazzCash">
+            <img src="assets/payments/jazzcash.png" alt="JazzCash" />
+          </span>
+          <span class="vne-logo-card" title="Askari Bank Limited">
+            <img src="assets/payments/askari-bank.png" alt="Askari Bank" />
+          </span>
+          <span class="vne-logo-card" title="Bank AL Habib">
+            <img src="assets/payments/bank-al-habib.webp" alt="Bank AL Habib" />
+          </span>
         </div>
       </div>
       <div>
         <span class="vne-meta-title">Our Social Links:</span>
         <div class="vne-chip-row">
           <a class="vne-chip" href="https://wa.me/923000000000" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="vne-chip" href="https://www.labs.vnedigital.com" target="_blank" rel="noopener">www.labs.vnedigital.com</a>
-          <a class="vne-chip" href="https://www.it.vnedigital.com" target="_blank" rel="noopener">www.it.vnedigital.com</a>
-          <a class="vne-chip" href="https://www.store.vnedigital.com" target="_blank" rel="noopener">www.store.vnedigital.com</a>
         </div>
       </div>
     </div>
