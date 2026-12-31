@@ -302,16 +302,124 @@
     .vne-rel-card h3 { font-size: 13px; line-height: 1.35; color: #fff; }
     .vne-rel-card strong { margin-top: auto; font-size: 14px; color: #fff; }
 
+    /* Shared Perks & Footer fallback (matches styles.css) */
+    .vne-perks {
+      background: #11151d;
+      border-top: 1px solid #262c36;
+      border-bottom: 1px solid #262c36;
+      padding: 24px 0;
+    }
+    .vne-perks-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .vne-perk {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #14181f;
+      border: 1px solid #262c36;
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .vne-perk-ico {
+      flex: 0 0 auto;
+      min-width: 42px;
+      height: 34px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: #0b0d10;
+      border: 1px solid #2e3645;
+      color: #e11d2e;
+      font-size: 11px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.4px;
+    }
+    .vne-perk strong { display: block; font-size: 13.5px; color: #fff; margin-bottom: 3px; }
+    .vne-perk span { display: block; font-size: 12px; line-height: 1.45; color: #9ca3af; }
+
+    .vne-footer {
+      background: #080a0e;
+      color: #9ca3af;
+      padding: 36px 0 20px;
+    }
+    .vne-footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(170px, 1fr));
+      gap: 28px;
+    }
+    .vne-footer h4 {
+      color: #fff;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+    }
+    .vne-footer a {
+      display: block;
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+    .vne-footer a:hover { color: #fff; }
+    .vne-contact-col p { font-size: 12.5px; line-height: 1.6; color: #9ca3af; margin-bottom: 8px; }
+    .vne-contact-col strong { color: #e5e7eb; }
+
+    .vne-footer-meta {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid #1b202a;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .vne-meta-title { display: block; font-size: 12px; font-weight: 700; color: #e5e7eb; margin-bottom: 10px; }
+    .vne-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .vne-chip {
+      display: inline-flex;
+      align-items: center;
+      background: #14181f;
+      border: 1px solid #262c36;
+      color: #f3f4f6 !important;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 5px;
+      text-decoration: none;
+      margin-bottom: 0 !important;
+    }
+    .vne-chip:hover { border-color: #e11d2e; }
+
+    .vne-footer-bottom {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid #151922;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+    }
+
     @media (max-width: 1024px) {
       .vne-pdp-grid { grid-template-columns: 1fr; }
       .vne-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vne-perks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vne-footer-grid { grid-template-columns: repeat(2, minmax(180px, 1fr)); }
+      .vne-footer-meta { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
       .vne-gallery { grid-template-columns: 1fr; }
       .vne-thumbs { flex-direction: row; order: 2; }
       .vne-thumb { width: 64px; height: 64px; }
       .vne-stage { height: 280px; }
-      .vne-related-grid { grid-template-columns: 1fr; }
+      .vne-related-grid,
+      .vne-perks-grid,
+      .vne-footer-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -499,18 +607,12 @@
         </div>
       </div>
       <div>
-        <span class="vne-meta-title">Shipping System:</span>
-        <div class="vne-chip-row">
-          <span class="vne-chip">VNE Dispatch</span>
-          <span class="vne-chip">TCS / Leopards</span>
-          <span class="vne-chip">Karachi Rider</span>
-        </div>
-      </div>
-      <div>
         <span class="vne-meta-title">Our Social Links:</span>
         <div class="vne-chip-row">
           <a class="vne-chip" href="https://wa.me/923000000000" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="vne-chip" href="index.html">VNE Store</a>
+          <a class="vne-chip" href="https://www.labs.vnedigital.com" target="_blank" rel="noopener">www.labs.vnedigital.com</a>
+          <a class="vne-chip" href="https://www.it.vnedigital.com" target="_blank" rel="noopener">www.it.vnedigital.com</a>
+          <a class="vne-chip" href="https://www.store.vnedigital.com" target="_blank" rel="noopener">www.store.vnedigital.com</a>
         </div>
       </div>
     </div>
