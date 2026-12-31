@@ -13,6 +13,7 @@ const allCats = [...new Set([...savedCats, ...productCats])];
 
 let cart = [];
 let currentCat = 'All';
+let activePdpProduct = null;
 
 const productGrid = document.getElementById('productGrid');
 const searchInput = document.getElementById('searchInput');
@@ -21,6 +22,7 @@ const cartItems = document.getElementById('cartItems');
 const cartTotal = document.getElementById('cartTotal');
 const cartDrawer = document.getElementById('cartDrawer');
 const overlay = document.getElementById('overlay');
+const pdpModal = document.getElementById('productModal');
 
 // 1. Auto-render Categories in EXPLORE PRODUCTS
 function renderCategoryButtons() {
@@ -63,28 +65,136 @@ function renderProducts() {
 
   if (!productGrid) return;
   productGrid.innerHTML = filtered.map(p => `
-    <article class="card">
+    <article class="card" data-id="${p.id}">
       <div class="card-img-wrap">
         <img src="${p.img || 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80'}" alt="${p.name}" loading="lazy" />
       </div>
-      <span class="cat">${p.cat || ''}</span>
+      <span class="card-badge">${p.cat || ''}</span>
       <h3>${p.name}</h3>
       <p>${p.desc || ''}</p>
-      <div class="card-foot">
+      <div class="card-bottom">
         <strong>PKR ${Number(p.price).toLocaleString()}</strong>
-        <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+        <button type="button" class="add-btn">Add to Cart</button>
       </div>
     </article>
   `).join('') || '<p style="color:#94a3b8;padding:20px;">Is category mein abhi koi product nahi hai.</p>';
 }
 
-// 3. Cart Logic
-window.addToCart = (id) => {
+// 3. Product Detail Modal (PDP)
+function openProductModal(id) {
+  const p = products.find(item => item.id === id);
+  if (!p || !pdpModal) return;
+  activePdpProduct = p;
+
+  document.getElementById('pdpBreadcrumb').textContent = `Home / ${p.cat || 'Store'} / ${p.name}`;
+  document.getElementById('pdpTitle').textContent = p.name;
+  document.getElementById('pdpShortDesc').textContent = p.desc || 'Verified VNE Store hardware item.';
+  document.getElementById('pdpPrice').textContent = `PKR ${Number(p.price).toLocaleString()}`;
+  document.getElementById('pdpQty').value = 1;
+
+  const oldPriceEl = document.getElementById('pdpOldPrice');
+  const badgeEl = document.getElementById('pdpBadge');
+  if (p.oldPrice && Number(p.oldPrice) > Number(p.price)) {
+    const pct = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
+    oldPriceEl.textContent = `PKR ${Number(p.oldPrice).toLocaleString()}`;
+    oldPriceEl.style.display = 'inline';
+    badgeEl.textContent = `-${pct}%`;
+    badgeEl.style.display = 'inline-block';
+  } else {
+    oldPriceEl.style.display = 'none';
+    badgeEl.style.display = 'none';
+  }
+
+  const fallbackImg = 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80';
+  const gallery = Array.isArray(p.images) && p.images.length ? p.images : [p.img || fallbackImg];
+
+  const mainImg = document.getElementById('pdpMainImg');
+  const thumbsEl = document.getElementById('pdpThumbs');
+  mainImg.src = gallery[0];
+  mainImg.alt = p.name;
+
+  thumbsEl.innerHTML = gallery.map((src, i) => `
+    <button type="button" class="pdp-thumb ${i === 0 ? 'active' : ''}" data-src="${src}">
+      <img src="${src}" alt="${p.name} view ${i + 1}" />
+    </button>
+  `).join('');
+
+  thumbsEl.querySelectorAll('.pdp-thumb').forEach(btn => {
+    btn.addEventListener('click', () => {
+      thumbsEl.querySelectorAll('.pdp-thumb').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      mainImg.src = btn.dataset.src;
+    });
+  });
+
+  const rawFeatures = Array.isArray(p.features) && p.features.length
+    ? p.features
+    : (p.desc || '').split(/\n|•|,/).map(s => s.trim()).filter(Boolean);
+
+  document.getElementById('pdpFeatures').innerHTML = (rawFeatures.length
+    ? rawFeatures
+    : [p.cat || 'General Hardware', 'Karachi & Nationwide Dispatch', 'WhatsApp Order Support in PKR']
+  ).map(line => `<li>${line}</li>`).join('');
+
+  pdpModal.classList.add('open');
+  pdpModal.setAttribute('aria-hidden', 'false');
+  if (overlay) overlay.classList.add('show');
+}
+
+function closeProductModal() {
+  if (!pdpModal) return;
+  pdpModal.classList.remove('open');
+  pdpModal.setAttribute('aria-hidden', 'true');
+  if (overlay && (!cartDrawer || !cartDrawer.classList.contains('open'))) {
+    overlay.classList.remove('show');
+  }
+}
+
+productGrid?.addEventListener('click', (e) => {
+  const addBtn = e.target.closest('.add-btn');
+  const card = e.target.closest('.card[data-id]');
+  if (!card) return;
+  const id = Number(card.dataset.id);
+  if (addBtn) {
+    e.stopPropagation();
+    addToCart(id, 1);
+    return;
+  }
+  openProductModal(id);
+});
+
+document.getElementById('closePdp')?.addEventListener('click', closeProductModal);
+document.getElementById('pdpQtyMinus')?.addEventListener('click', () => {
+  const input = document.getElementById('pdpQty');
+  input.value = Math.max(1, Number(input.value || 1) - 1);
+});
+document.getElementById('pdpQtyPlus')?.addEventListener('click', () => {
+  const input = document.getElementById('pdpQty');
+  input.value = Number(input.value || 1) + 1;
+});
+document.getElementById('pdpAddCart')?.addEventListener('click', () => {
+  if (!activePdpProduct) return;
+  const qty = Math.max(1, Number(document.getElementById('pdpQty').value || 1));
+  addToCart(activePdpProduct.id, qty);
+  closeProductModal();
+  cartDrawer?.classList.add('open');
+  overlay?.classList.add('show');
+});
+document.getElementById('pdpBuyNow')?.addEventListener('click', () => {
+  if (!activePdpProduct) return;
+  const qty = Math.max(1, Number(document.getElementById('pdpQty').value || 1));
+  addToCart(activePdpProduct.id, qty);
+  closeProductModal();
+  document.getElementById('whatsappOrderBtn')?.click();
+});
+
+// 4. Cart Logic
+window.addToCart = (id, qty = 1) => {
   const item = products.find(p => p.id === id);
   if (!item) return;
   const existing = cart.find(c => c.id === id);
-  if (existing) existing.qty++;
-  else cart.push({ ...item, qty: 1 });
+  if (existing) existing.qty += qty;
+  else cart.push({ ...item, qty });
   updateCartUI();
 };
 
@@ -114,6 +224,7 @@ if (cartBtn) cartBtn.onclick = () => { cartDrawer.classList.add('open'); overlay
 if (closeCart) closeCart.onclick = () => { cartDrawer.classList.remove('open'); overlay.classList.remove('show'); };
 if (overlay) overlay.onclick = () => {
   if (cartDrawer) cartDrawer.classList.remove('open');
+  closeProductModal();
   overlay.classList.remove('show');
 };
 
@@ -129,7 +240,7 @@ if (waBtn) {
   };
 }
 
-// 4. Hero Slider
+// 5. Hero Slider
 let slideIdx = 0;
 const track = document.getElementById('slidesTrack');
 const bars = document.getElementById('slideBars');
